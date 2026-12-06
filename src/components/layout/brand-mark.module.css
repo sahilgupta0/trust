@@ -1,0 +1,17 @@
+.mark {
+  display: block;
+  flex: none;
+  inline-size: clamp(2.85rem, 1.8rem + 2vw, 4.5rem);
+  color: var(--ornament);
+  --image-fallback-bg: transparent;
+  --image-fallback-color: currentColor;
+}
+
+.mark :global(figure) {
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+
+.mark :global(img) {
+  padding: var(--space-1);
+}

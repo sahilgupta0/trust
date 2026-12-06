@@ -1,0 +1,147 @@
+.body {
+  max-width: 72rem;
+}
+
+.previewGrid,
+.history {
+  display: grid;
+  gap: var(--space-10) var(--space-12);
+  align-items: start;
+}
+
+.article,
+.stack {
+  display: grid;
+  gap: var(--space-8);
+  max-width: var(--measure);
+}
+
+.stack {
+  margin-block-start: var(--space-4);
+  gap: var(--space-4);
+}
+
+.body h2 {
+  font-size: clamp(var(--text-subtitle), 1.5rem + 1.4vw, 2.85rem);
+  text-wrap: pretty;
+}
+
+.body h2:not(:first-child),
+.body p + p {
+  margin-block-start: var(--space-3);
+}
+
+.body p {
+  max-width: var(--measure);
+  margin-block-start: var(--space-3);
+}
+
+.article ul:not(.documents) {
+  padding-inline-start: var(--space-5);
+}
+
+.article figure {
+  margin-block-start: var(--space-4);
+}
+
+.article section h2 {
+  scroll-margin-block-start: var(--space-6);
+}
+
+.panel,
+.contents,
+.references,
+.heritage {
+  border: 1px solid var(--border);
+  border-block-start: 2px solid var(--ornament);
+  padding: clamp(var(--space-4), 1rem + 1.2vw, var(--space-8));
+  background: var(--section-bg);
+  min-width: 0;
+}
+
+.panel p:first-child {
+  margin-block-start: 0;
+}
+
+.registeredName {
+  color: var(--heading);
+  font-size: var(--text-lead);
+  font-weight: 650;
+  margin-block-end: var(--space-3);
+}
+
+.heritage,
+.related {
+  margin-block-start: var(--space-12);
+}
+
+.related ul {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-8);
+  margin-block-start: var(--space-2);
+}
+
+.contents h2 {
+  font-size: var(--text-subtitle);
+  margin-block-end: var(--space-2);
+}
+
+.contents a,
+.references a,
+.documents a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2rem;
+  padding-block: var(--space-1);
+  overflow-wrap: anywhere;
+}
+
+.contents a {
+  font-size: var(--text-small);
+}
+
+.references li,
+.documents li {
+  margin-block-start: var(--space-2);
+}
+
+.documents {
+  list-style: none;
+}
+
+.registration h2 {
+  margin-block-end: var(--space-4);
+}
+
+.logo {
+  inline-size: 6rem;
+  margin-block-end: var(--space-3);
+}
+
+.trustees {
+  display: grid;
+  gap: var(--space-4);
+  list-style: none;
+}
+
+.designation {
+  color: var(--muted);
+  font-weight: 650;
+}
+
+@media (min-width: 48rem) {
+  .previewGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .trustees {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .history {
+    grid-template-columns: minmax(15rem, 1fr) minmax(0, 2.5fr);
+  }
+}

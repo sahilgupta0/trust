@@ -1,0 +1,41 @@
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--line-body);
+}
+
+:lang(hi) {
+  font-family: var(--font-hindi);
+}
+
+:lang(bn) {
+  font-family: var(--font-bengali);
+}
+
+h1,
+h2,
+h3 {
+  color: var(--heading);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: var(--line-heading);
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--text-page);
+}
+h2 {
+  font-size: var(--text-section);
+}
+h3 {
+  font-size: var(--text-subtitle);
+}
+
+:where(small, figcaption) {
+  font-size: var(--text-small);
+}
+
+address {
+  font-style: normal;
+}

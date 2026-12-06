@@ -1,0 +1,196 @@
+.band {
+  background: var(--nav-bg);
+  color: var(--nav-text);
+  --focus: var(--ornament-on-dark);
+  --focus-inner: var(--nav-bg);
+}
+
+.desktop {
+  display: none;
+}
+
+.desktopList {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  align-self: stretch;
+  flex: 1;
+}
+
+.desktopItem {
+  display: flex;
+  position: relative;
+}
+
+.desktopGroup {
+  display: flex;
+}
+
+.desktopItem > a,
+.desktopGroup > a,
+.desktopGroup > button {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--control-height);
+  padding-inline: var(--space-2);
+  color: var(--nav-text);
+  background: transparent;
+  border: 0;
+  text-decoration: none;
+  font-size: var(--text-small);
+  white-space: nowrap;
+}
+
+.desktopGroup > a {
+  padding-inline-end: var(--space-1);
+}
+
+.desktopGroup > button {
+  justify-content: center;
+  padding-inline-start: var(--space-1);
+  min-inline-size: 1.65rem;
+}
+
+.desktopItem[data-active],
+.desktopItem > a[aria-current],
+.desktopGroup button[aria-expanded="true"],
+.desktopItem > a:hover,
+.desktopGroup > :hover {
+  background: var(--utility-bg);
+}
+
+.desktopItem > a[aria-current],
+.desktopGroup > a[aria-current] {
+  box-shadow: inset 0 -2px var(--ornament-on-dark);
+}
+
+.desktopPanel {
+  position: absolute;
+  z-index: var(--layer-dropdown);
+  inset-block-start: 100%;
+  inset-inline-start: 0;
+  min-inline-size: 13.5rem;
+  width: max-content;
+  max-inline-size: min(24rem, 75vw);
+  border: 1px solid var(--border);
+  border-block-start: 2px solid var(--ornament);
+  background: var(--page-bg);
+  box-shadow: var(--shadow-menu);
+  --focus: var(--focus-on-light);
+  --focus-inner: var(--page-bg);
+}
+
+.desktopItem:last-child .desktopPanel {
+  inset-inline: auto 0;
+}
+
+.desktopPanel a {
+  display: flex;
+  align-items: center;
+  min-block-size: var(--control-height);
+  padding: var(--space-2) var(--space-4);
+  color: var(--link);
+  text-decoration: none;
+}
+
+.desktopPanel a:hover,
+.desktopPanel a[aria-current] {
+  background: var(--section-bg);
+  text-decoration: underline;
+}
+
+.mobileBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-block-size: var(--nav-height);
+}
+
+.menuToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: var(--control-height);
+  border: 1px solid var(--border-on-dark);
+  border-radius: var(--radius-small);
+  padding: var(--space-1) var(--space-3);
+  background: transparent;
+  color: var(--nav-text);
+  font-weight: 650;
+}
+
+.mobilePanel {
+  padding-block: var(--space-1) var(--space-3);
+}
+
+.mobilePanel > li {
+  border-block-start: 1px solid var(--border-on-dark);
+}
+
+.mobileDestination {
+  display: flex;
+  align-items: stretch;
+}
+
+.mobileDestination > a,
+.mobileChildren a {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-block-size: var(--control-height);
+  padding: var(--space-2) var(--space-3);
+  color: var(--nav-text);
+  text-decoration: none;
+}
+
+.mobileDestination > button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  min-inline-size: var(--control-height);
+  min-block-size: var(--control-height);
+  border: 0;
+  border-inline-start: 1px solid var(--border-on-dark);
+  background: transparent;
+  color: var(--nav-text);
+}
+
+.desktopGroup button svg,
+.mobileDestination button svg {
+  transition: transform var(--duration);
+}
+
+.desktopGroup button[aria-expanded="true"] svg,
+.mobileDestination button[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.mobileDestination > :hover,
+.mobileChildren a:hover,
+.mobileDestination > button[aria-expanded="true"] {
+  background: var(--utility-bg);
+}
+
+.mobilePanel [aria-current="page"] {
+  color: var(--ornament-on-dark);
+  font-weight: 650;
+}
+
+.mobileChildren {
+  padding-inline-start: var(--space-4);
+  background: var(--utility-bg);
+}
+
+@media (min-width: 75rem) {
+  .desktop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-5);
+    min-block-size: var(--nav-height);
+  }
+  .mobile {
+    display: none;
+  }
+}

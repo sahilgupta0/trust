@@ -1,0 +1,74 @@
+.carousel {
+  border-block-end: 1px solid var(--border-on-dark);
+}
+
+.captionBand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-5);
+  padding-block: var(--space-3);
+  color: var(--on-dark);
+}
+
+.caption {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-1);
+}
+
+.heading {
+  font-family: var(--font-heading);
+  font-size: var(--text-subtitle);
+  font-weight: 600;
+  line-height: var(--line-heading);
+}
+
+.credit {
+  font-size: var(--text-small);
+  color: var(--on-dark-muted);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.controls button {
+  display: grid;
+  place-items: center;
+  min-inline-size: var(--control-height);
+  min-block-size: var(--control-height);
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius-small);
+  color: var(--on-dark);
+  background: transparent;
+}
+
+.controls button:hover,
+.controls button:has(svg) {
+  border-color: var(--border-on-dark);
+}
+
+.dot {
+  inline-size: 0.55rem;
+  block-size: 0.55rem;
+  border: 1px solid var(--ornament-on-dark);
+  transform: rotate(45deg);
+}
+
+.controls [aria-current] .dot {
+  background: var(--ornament-on-dark);
+}
+
+.status {
+  position: absolute;
+  block-size: 1px;
+  inline-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

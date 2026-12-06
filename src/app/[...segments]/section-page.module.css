@@ -1,0 +1,34 @@
+.body {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.notice {
+  padding: var(--space-4) var(--space-5);
+  background: var(--section-bg);
+  border-inline-start: 3px solid var(--ornament);
+  font-size: var(--text-lead);
+}
+
+.location {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+}
+
+.location a {
+  color: var(--link);
+}
+
+.related h2 {
+  font-size: var(--text-subtitle);
+  margin-block-end: var(--space-2);
+}
+
+.related ul {
+  border-block-start: 1px solid var(--border);
+}
+
+.related li {
+  border-block-end: 1px solid var(--border);
+}

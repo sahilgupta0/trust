@@ -1,0 +1,53 @@
+.container,
+.reading {
+  width: min(100% - 2 * var(--gutter), var(--container));
+  margin-inline: auto;
+}
+
+.reading {
+  max-width: var(--measure);
+  margin-inline-start: max(var(--gutter), (100% - var(--container)) / 2);
+}
+
+.section {
+  padding-block: var(--space-section);
+}
+
+.banner {
+  background: var(--section-bg);
+  border-block-end: 1px solid var(--border);
+  padding-block: var(--space-4) var(--space-12);
+}
+
+.banner h1 {
+  margin-block-start: var(--space-5);
+  max-inline-size: 24ch;
+}
+
+.banner p {
+  color: var(--muted);
+  font-size: var(--text-lead);
+  margin-block-start: var(--space-4);
+  max-inline-size: var(--measure);
+}
+
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  font-size: var(--text-small);
+  color: var(--muted);
+}
+
+.breadcrumbs li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.breadcrumbs a {
+  display: inline-flex;
+  min-height: var(--control-height);
+  align-items: center;
+}

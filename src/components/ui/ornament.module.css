@@ -1,0 +1,63 @@
+.lotus {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: 4em;
+  height: 2.6em;
+  font-size: 0.72rem;
+}
+
+.lotus span {
+  position: absolute;
+  inset-block-end: 0.44em;
+  inset-inline-start: 50%;
+  width: 1.28em;
+  height: 1.28em;
+  border: max(1px, 0.07em) solid currentColor;
+  border-radius: 80% 0 80% 0;
+  transform-origin: bottom left;
+}
+
+.lotus span:nth-child(1) {
+  transform: rotate(-45deg);
+}
+.lotus span:nth-child(2) {
+  transform: rotate(-70deg);
+}
+.lotus span:nth-child(3) {
+  transform: rotate(-95deg);
+}
+.lotus span:nth-child(4) {
+  transform: rotate(-20deg);
+}
+.lotus span:nth-child(5) {
+  transform: rotate(5deg);
+}
+
+.large {
+  font-size: clamp(1.1rem, 2.4vw, 2.4rem);
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--ornament);
+  inline-size: 6.5rem;
+  margin-block-end: var(--space-3);
+}
+
+.divider::before,
+.divider::after {
+  flex: 1;
+  block-size: 1px;
+  background: currentColor;
+  content: "";
+}
+
+.divider span {
+  block-size: 0.4rem;
+  inline-size: 0.4rem;
+  border: 1px solid currentColor;
+  transform: rotate(45deg);
+}
