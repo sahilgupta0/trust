@@ -49,10 +49,6 @@
   display: inline-flex;
   align-items: center;
   min-block-size: 2rem;
-  text-decoration: none;
-}
-
-.group ul a:hover {
   text-decoration: underline;
 }
 
@@ -70,6 +66,63 @@
 
 .bottomInner {
   padding-block: var(--space-3);
+}
+
+@media (width < 48rem) {
+  .footer {
+    line-height: 1.5;
+  }
+
+  .columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+    padding-block: var(--space-5);
+  }
+
+  .identity,
+  .contact {
+    grid-column: 1 / -1;
+  }
+
+  .identity {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-1) var(--space-3);
+    padding-block-end: var(--space-3);
+    border-block-end: 1px solid var(--border-on-dark);
+  }
+
+  .name {
+    margin-block-start: 0;
+    font-size: 1.4rem;
+    text-wrap: balance;
+  }
+
+  .registration,
+  .motto {
+    grid-column: 1 / -1;
+    margin-block-start: 0;
+  }
+
+  .group h2 {
+    margin-block-end: var(--space-1);
+    font-size: 1.25rem;
+    text-wrap: balance;
+  }
+
+  .contact {
+    padding-block-start: var(--space-3);
+    border-block-start: 1px solid var(--border-on-dark);
+  }
+
+  .contact address {
+    max-inline-size: none;
+  }
+
+  .bottomInner {
+    padding-block: var(--space-2);
+  }
 }
 
 @media (min-width: 48rem) {

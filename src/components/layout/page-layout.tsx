@@ -53,11 +53,19 @@ export function Breadcrumbs({ ancestors = [], current }: BreadcrumbProps) {
   );
 }
 
-type PageBannerProps = BreadcrumbProps & { summary?: string };
+type PageBannerProps = BreadcrumbProps & {
+  summary?: string;
+  compact?: boolean;
+};
 
-export function PageBanner({ ancestors, current, summary }: PageBannerProps) {
+export function PageBanner({
+  ancestors,
+  current,
+  summary,
+  compact = false,
+}: PageBannerProps) {
   return (
-    <div className={styles.banner}>
+    <div className={styles.banner} data-compact={compact || undefined}>
       <PageContainer>
         <Breadcrumbs ancestors={ancestors} current={current} />
         <h1>{current}</h1>

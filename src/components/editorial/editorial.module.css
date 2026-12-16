@@ -77,7 +77,6 @@
   font-size: var(--text-small);
 }
 
-.filterLinks,
 .linkRow {
   display: flex;
   flex-wrap: wrap;
@@ -85,21 +84,10 @@
   gap: 0 var(--space-4);
 }
 
-.filterLinks a,
 .linkRow a {
   display: inline-flex;
   align-items: center;
   min-block-size: var(--control-height);
-}
-
-.filterLinks {
-  border-block-end: 1px solid var(--border);
-}
-
-.filterLinks [aria-current="page"] {
-  color: var(--heading);
-  font-weight: 650;
-  box-shadow: inset 0 -2px var(--ornament);
 }
 
 .previewPhotos {

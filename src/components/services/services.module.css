@@ -142,13 +142,25 @@
 }
 
 .accordion {
-  inline-size: min(100%, 52rem);
+  --faq-inset: clamp(var(--space-4), 2.5vw, var(--space-6));
+  --faq-active-border: color-mix(in srgb, var(--ornament) 60%, var(--border));
+  display: grid;
+  gap: var(--space-3);
+  inline-size: min(100%, var(--measure));
   margin-inline: auto;
-  border-block-start: 1px solid var(--border);
 }
 
 .accordion details {
-  border-block-end: 1px solid var(--border);
+  min-inline-size: 0;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, var(--page-bg) 55%, var(--white));
+}
+
+.accordion details[open] {
+  border-color: var(--faq-active-border);
+  background: var(--section-bg);
+  box-shadow: inset 3px 0 var(--ornament);
 }
 
 .accordion summary {
@@ -157,11 +169,14 @@
   justify-content: space-between;
   gap: var(--space-3);
   min-block-size: var(--control-height);
-  padding: var(--space-3) var(--space-4);
+  padding: var(--space-3) var(--faq-inset);
   color: var(--heading);
   cursor: pointer;
   font-weight: 650;
+  line-height: 1.45;
   list-style: none;
+  border-radius: inherit;
+  overflow-wrap: anywhere;
 }
 
 .accordion summary::-webkit-details-marker {
@@ -170,25 +185,85 @@
 
 .accordion summary:focus-visible {
   outline: 2px solid var(--focus);
-  outline-offset: -2px;
+  outline-offset: -3px;
 }
 
-.accordion summary:hover,
-.accordion details[open] {
-  background: var(--section-bg);
-}
-
-.accordion summary svg {
+.faqIndicator {
   flex: none;
-  transition: transform var(--duration);
+  inline-size: 2rem;
+  block-size: 2rem;
+  padding: 0.4rem;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--page-bg);
 }
 
-.accordion details[open] summary svg {
+.accordion details[open] .faqIndicator {
+  color: var(--on-dark);
+  background: var(--maroon);
+  border-color: var(--maroon);
   transform: rotate(180deg);
 }
 
 .answer {
-  padding: 0 var(--space-4) var(--space-3);
+  margin-inline: var(--faq-inset);
+  padding-block: var(--space-3) var(--space-5);
+  border-block-start: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+
+@media (hover: hover) {
+  .accordion details:not([open]):hover {
+    border-color: var(--faq-active-border);
+    background: var(--section-bg);
+  }
+
+  .accordion details:not([open]) summary:hover .faqIndicator {
+    color: var(--action-text);
+    background: var(--action-bg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .accordion details {
+    transition:
+      background-color var(--duration) ease,
+      border-color var(--duration) ease,
+      box-shadow var(--duration) ease;
+  }
+
+  .faqIndicator {
+    transition:
+      background-color var(--duration) ease,
+      border-color var(--duration) ease,
+      color var(--duration) ease,
+      transform var(--duration) ease,
+      scale var(--duration) ease;
+  }
+
+  .accordion summary:active .faqIndicator {
+    scale: 0.9;
+  }
+
+  @supports (interpolate-size: allow-keywords) and
+    selector(details::details-content) {
+    .accordion details::details-content {
+      --faq-reveal-duration: 240ms;
+      interpolate-size: allow-keywords;
+      block-size: 0;
+      opacity: 0;
+      overflow: clip;
+      transition:
+        block-size var(--faq-reveal-duration) ease,
+        opacity var(--faq-reveal-duration) ease,
+        content-visibility var(--faq-reveal-duration) allow-discrete;
+    }
+
+    .accordion details[open]::details-content {
+      block-size: auto;
+      opacity: 1;
+    }
+  }
 }
 
 @media (min-width: 48rem) {

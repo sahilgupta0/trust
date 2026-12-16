@@ -48,29 +48,3 @@ export function eventIndex(items: readonly TempleEvent[], now: Date) {
       .reverse(),
   };
 }
-
-export type ListingParams = Record<string, string | string[] | undefined>;
-
-export function queryValue(value: ListingParams[string]): string {
-  return typeof value === "string" ? value : "";
-}
-
-export function categoryFilter<T extends Record<string, string>>(
-  categories: T,
-  value: ListingParams[string],
-): keyof T | undefined {
-  const key = queryValue(value);
-  return Object.hasOwn(categories, key) ? (key as keyof T) : undefined;
-}
-
-export function queryHref(
-  path: string,
-  values: Record<string, string | number | undefined>,
-): string {
-  const params = new URLSearchParams();
-  for (const [key, value] of Object.entries(values)) {
-    if (value !== undefined && value !== "") params.set(key, String(value));
-  }
-  const query = params.toString();
-  return query ? `${path}?${query}` : path;
-}

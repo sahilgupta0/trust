@@ -1,3 +1,4 @@
+import { PhotoCredits } from "@/components/media/photo-credits";
 import { TempleImage } from "@/components/media/temple-image";
 import {
   ServiceNotice,
@@ -108,6 +109,7 @@ export function MediaHome() {
                     asset={image}
                     sizes="(min-width: 48rem) 14rem, 46vw"
                     ratio={4 / 3}
+                    fit="contain"
                     showCaption
                   />
                 </li>
@@ -117,6 +119,7 @@ export function MediaHome() {
             <p>{mediaPages.gallery.notice}</p>
           )}
           <TextLink href={routes.gallery.href}>{routes.gallery.label}</TextLink>
+          <PhotoCredits photos={photos} />
         </ServiceSection>
       </div>
     </EditorialFrame>

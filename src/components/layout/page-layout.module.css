@@ -31,6 +31,20 @@
   max-inline-size: var(--measure);
 }
 
+.banner[data-compact] {
+  padding-block: var(--space-2) var(--space-6);
+  background: linear-gradient(
+    135deg,
+    var(--section-bg),
+    color-mix(in srgb, var(--gold-light) 24%, var(--page-bg))
+  );
+}
+
+.banner[data-compact] h1 {
+  margin-block-start: var(--space-1);
+  font-size: var(--text-section);
+}
+
 .breadcrumbs {
   display: flex;
   flex-wrap: wrap;

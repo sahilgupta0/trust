@@ -151,3 +151,51 @@ The map and driving directions use the public Bodaganj temple listing in Google 
 **Status.** Complete. The Darshan, Puja & Seva menu opens as a single disclosure on desktop and mobile. Darshan Timings and Pujas remain available through the dropdown. The former landing page was removed.
 
 **Verification.** Lint, strict TypeScript, formatting, the production build, 12 unit tests and 30 browser tests passed. Checks covered dropdown interaction, keyboard and Escape behavior, mobile layouts and the retired landing page.
+
+### Photos gallery follow-up
+
+**Status.** Complete. Photos displays nine locally stored, credited images. Six show the Bodaganj shrine and temple grounds. Three show Jalpesh Shiva Temple and the Teesta Barrage at Gajoldoba. The gallery includes filters and an enlarged viewer. Original JPEGs and optimized WebP copies are stored in `public/images/gallery/`. Photographer credits, source links and licenses are recorded in the [content sources](CONTENT_SOURCES.md).
+
+**Verification.** Lint, strict TypeScript, formatting, the production build, 12 unit tests and 31 Chrome browser tests passed. Checks covered all nine image loads, credits, category filters, keyboard controls, Escape, focus return and automated accessibility. The refreshed localhost grid was visually reviewed at desktop and 320px widths, including the viewer at 320px. All nine local JPEG originals matched the downloaded files.
+
+### Photos gallery simplification and expansion
+
+**Status.** The category filter was removed and all photographs appear in one grid. One Creative Commons-licensed archival photograph of the joined trees and shrine was added, bringing the gallery to ten images, seven from the Bodaganj temple itself. The remaining three to four requested temple photographs are pending. The [content requirements register](CONTENT_REQUIREMENTS.md) records the open-access study with three additional photographs and the publisher’s verification requirement.
+
+**Verification.** Lint, strict TypeScript, formatting, the production build, 12 unit tests and 31 Chrome browser tests passed. The browser checks verified the full grid, image loading, photo credits and the keyboard-operated viewer. Old category URLs show the full collection. The new photograph was visually reviewed in the refreshed localhost preview at 1440px and 320px, and the local JPEG matched the downloaded original.
+
+### Photo credit wording
+
+**Status.** Complete. Photo credits end with the license link.
+
+**Verification.** Lint, strict TypeScript, formatting, the production build, 12 unit tests and 31 Chrome browser tests passed. The refreshed localhost preview confirmed the updated credit on all ten gallery images and in the enlarged viewer.
+
+### FAQ styling and animation
+
+**Status.** Complete. The FAQ has a compact heading aligned with the question cards. Answers open one at a time with a short reveal animation and a rotating chevron. The accordion respects reduced-motion settings.
+
+**Verification.** Lint, strict TypeScript, formatting, the production build, 12 unit tests and 31 Chrome browser tests passed. The refreshed localhost preview was reviewed at desktop and 320px widths. Checks covered opening and closing animations, keyboard controls, reduced motion, and single-answer disclosure with JavaScript disabled.
+
+### FAQ header alignment
+
+**Status.** Complete. The FAQ title and breadcrumb use the same left margin as the other page headers.
+
+**Verification.** Lint, strict TypeScript, formatting, the production build, 12 unit tests and 31 Chrome browser tests passed. The refreshed localhost FAQ, Donations, and Plan Your Visit headers aligned at 320px, 1440px, and 1720px.
+
+### Mobile footer layout
+
+**Status.** Complete. Below 768px, the footer places the emblem beside the Trust name and the two navigation groups side by side. The contact section spans the full width.
+
+**Verification.** Lint, strict TypeScript, formatting, the production build, 12 unit tests and 31 Chrome browser tests passed. At 427px, the footer measured 509px tall, down from 865px. The preview also fit at 320px, and the measured layout at 768px and 1440px matched the previous version.
+
+### Footer link underlines
+
+**Status.** Complete. Footer navigation links are underlined at rest.
+
+**Verification.** Lint, strict TypeScript, formatting, the production build, 12 unit tests and 31 Chrome browser tests passed. The refreshed localhost preview showed underlines on all five footer navigation links at 320px, 427px, and 1440px.
+
+### Gallery captions and credits
+
+**Status.** Complete. The photo cards and enlarged viewer display their captions. An expandable Photo credits section below each gallery or preview lists the photographers, sources and licenses.
+
+**Verification.** Lint, strict TypeScript, formatting, the production build, 12 unit tests and 31 Chrome browser tests passed. The refreshed localhost preview verified the captions and expandable credits on all three pages with gallery photos at 320px.

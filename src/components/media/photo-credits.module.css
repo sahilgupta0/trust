@@ -1,0 +1,45 @@
+.credits {
+  inline-size: 100%;
+  min-inline-size: 0;
+  font-size: var(--text-small);
+}
+
+.credits summary {
+  inline-size: fit-content;
+  padding-block: var(--space-3);
+  color: var(--link);
+  cursor: pointer;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+.credits summary:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.note {
+  margin-block-end: var(--space-3);
+  color: var(--muted);
+}
+
+.entries {
+  display: grid;
+  gap: var(--space-3);
+  overflow-wrap: anywhere;
+}
+
+.entries > div {
+  border-block-start: 1px solid var(--border);
+  padding-block-start: var(--space-3);
+}
+
+.entries dt {
+  font-weight: 650;
+}
+
+.entries dd {
+  margin-block-start: var(--space-1);
+  color: var(--muted);
+}

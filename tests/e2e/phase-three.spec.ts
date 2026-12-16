@@ -168,16 +168,17 @@ test("offers a direct email link when JavaScript is disabled", async ({
   }
 });
 
-test("shows a single list of 16 FAQ questions and expands answers with the keyboard or mouse", async ({
+test("shows 16 FAQ questions and opens only one answer at a time by keyboard or mouse", async ({
   page,
 }) => {
   await page.goto(routes.faqs.href);
   const main = page.getByRole("main");
   const questions = main.locator("details > summary");
+  const openAnswers = main.locator("details[open]");
   await expect(questions).toHaveCount(16);
   await expect(main.getByText("Browse by Topic")).toHaveCount(0);
   await expect(main.getByRole("heading", { level: 2 })).toHaveCount(0);
-  await expect(main.locator("details[open]")).toHaveCount(0);
+  await expect(openAnswers).toHaveCount(0);
 
   const hoursQuestion = questions.filter({
     hasText: "What are the temple opening hours?",
@@ -187,9 +188,11 @@ test("shows a single list of 16 FAQ questions and expands answers with the keybo
   );
   await hoursQuestion.press("Enter");
   await expect(hoursAnswer).toBeVisible();
+  await expect(openAnswers).toHaveCount(1);
   await expect(hoursQuestion).toBeFocused();
   await hoursQuestion.press("Space");
   await expect(hoursAnswer).toBeHidden();
+  await expect(openAnswers).toHaveCount(0);
 
   await questions.filter({ hasText: "When is prasad distributed?" }).click();
   await expect(
@@ -212,6 +215,7 @@ test("shows a single list of 16 FAQ questions and expands answers with the keybo
   ]) {
     await questions.getByText(question, { exact: true }).click();
     await expect(main.getByText(answer, { exact: false })).toBeVisible();
+    await expect(openAnswers).toHaveCount(1);
   }
 });
 

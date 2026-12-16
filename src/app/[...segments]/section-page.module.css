@@ -4,6 +4,10 @@
   gap: var(--space-8);
 }
 
+.compactSection {
+  --space-section: clamp(var(--space-5), 3vw, var(--space-10));
+}
+
 .serviceBody {
   max-inline-size: 72rem;
   gap: var(--space-10);

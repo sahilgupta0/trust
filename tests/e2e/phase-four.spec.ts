@@ -59,14 +59,74 @@ test("shows honest publication states and returns 404 for unpublished detail rou
     main.getByRole("heading", { name: "Upcoming and Ongoing Events" }),
   ).toBeVisible();
   await expect(main.getByText("No past events are published.")).toBeVisible();
-  await page.goto(routes.gallery.href + "?category=history");
-  await expect(
-    main.getByText("There are currently no published photographs."),
-  ).toBeVisible();
-  await expect(main.getByRole("img")).toHaveCount(0);
   expect(
     (await request.get(routes.events.href + "/unpublished-page")).status(),
   ).toBe(404);
+});
+
+test("shows gallery captions, a separate credits disclosure, and the selected photo", async ({
+  page,
+}) => {
+  const photoCount = 10;
+  await page.goto(routes.gallery.href);
+  const gallery = page.getByRole("list", { name: "Gallery photographs" });
+  const photos = gallery.getByRole("img");
+  await expect(
+    page.getByRole("navigation", { name: "Gallery categories" }),
+  ).toHaveCount(0);
+  await expect(photos).toHaveCount(photoCount);
+  for (const photo of await photos.all()) {
+    await photo.scrollIntoViewIfNeeded();
+    await expect
+      .poll(() =>
+        photo.evaluate((element: HTMLImageElement) => element.naturalWidth),
+      )
+      .toBeGreaterThan(0);
+  }
+  await expect(gallery.getByRole("link")).toHaveCount(photoCount);
+  await expect(gallery.locator("figcaption")).toHaveCount(photoCount);
+
+  const shrine = gallery.getByRole("link", {
+    name: /View larger.*Devi shrine/,
+  });
+  await shrine.click();
+  const viewer = page.getByRole("dialog");
+  await expect(viewer.getByRole("status")).toContainText(
+    `Photograph 1 of ${photoCount}`,
+  );
+  await expect(viewer.locator("figcaption")).toHaveText(
+    "Maa Bhramari Devi shrine at Bodaganj",
+  );
+  await expect(viewer.getByRole("link")).toHaveCount(0);
+  await page.keyboard.press("ArrowRight");
+  await expect(viewer.getByRole("status")).toContainText(
+    `Photograph 2 of ${photoCount}`,
+  );
+  await page.keyboard.press("Escape");
+  await expect(viewer).toBeHidden();
+  await expect(shrine).toBeFocused();
+
+  const credits = page.locator("details").filter({ hasText: "Photo credits" });
+  await expect(credits.getByRole("link", { name: /^CC BY/ })).toHaveCount(0);
+  await credits.locator("summary").press("Enter");
+  await expect(credits.getByRole("link", { name: /^CC BY/ })).toHaveCount(
+    photoCount,
+  );
+  await expect(
+    credits.getByRole("link", { name: "Wikimapia.org" }),
+  ).toHaveCount(4);
+  await expect(
+    credits.getByRole("link", { name: /Wikimedia Commons for Archival view/ }),
+  ).toHaveAttribute(
+    "href",
+    "https://commons.wikimedia.org/wiki/File:CO-JOINED_UNIQUE_TREE.jpg",
+  );
+
+  await page.goto(routes.gallery.href + "?category=nearby");
+  await expect(photos).toHaveCount(photoCount);
+  await expect(
+    gallery.getByText("Jalpesh Shiva Temple entrance, Maynaguri"),
+  ).toBeVisible();
 });
 
 test("passes mobile accessibility checks on the editorial pages", async ({

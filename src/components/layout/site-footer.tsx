@@ -42,7 +42,7 @@ export function SiteFooter() {
             </ul>
           </nav>
         ))}
-        <div className={styles.group}>
+        <div className={`${styles.group} ${styles.contact}`}>
           <h2>Contact the Trust</h2>
           <ContactDetails />
           <LocationMap />

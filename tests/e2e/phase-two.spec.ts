@@ -13,6 +13,7 @@ test("presents the essential homepage sections and checks their public links", a
     "Welcome to the Peeth",
     "Darshan and Daily Worship",
     routes.trust.label,
+    routes.gallery.label,
     "Contribute to the Service of Maa Bhramari Devi",
   ]);
   await expect(
@@ -28,7 +29,7 @@ test("presents the essential homepage sections and checks their public links", a
     expect(response.status(), response.url()).toBe(200);
 });
 
-test("shows the current worship schedule and hides empty media previews", async ({
+test("shows the current worship schedule and previews the published photos", async ({
   page,
 }) => {
   await page.goto("/");
@@ -51,8 +52,8 @@ test("shows the current worship schedule and hides empty media previews", async 
     main.getByRole("heading", { name: "Festivals and Upcoming Events" }),
   ).toHaveCount(0);
   await expect(
-    main.getByRole("heading", { name: routes.gallery.label }),
-  ).toHaveCount(0);
+    main.getByRole("region", { name: routes.gallery.label }).getByRole("img"),
+  ).toHaveCount(4);
   await expect(main.locator("form, iframe")).toHaveCount(0);
 });
 

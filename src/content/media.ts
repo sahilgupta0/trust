@@ -23,7 +23,7 @@ export const mediaPages = {
   gallery: {
     notice: "There are currently no published photographs.",
     summary:
-      "Approved photographs of darshan, the temple and Trust activities.",
+      "Photographs of Maa Bhramari Devi Temple at Bodaganj and nearby places in Jalpaiguri.",
   },
 } as const satisfies PageDirectory;
 
@@ -53,24 +53,88 @@ export function eventHref(slug: string) {
   return `${routes.events.href}/${slug}`;
 }
 
-export const galleryCategories = {
-  darshan: "Maa Bhramari Devi Darshan",
-  temple: "Temple Premises",
-  festivals: "Festivals",
-  ceremonies: "Religious Ceremonies",
-  trust: "Trust Activities",
-  community: "Community Service",
-  history: "Historical Photographs",
-} as const;
-
 export type GalleryItem = DatedPublication & {
   id: string;
   image: keyof typeof assets;
   caption?: string;
-  category: keyof typeof galleryCategories;
+  category:
+    | "darshan"
+    | "temple"
+    | "festivals"
+    | "ceremonies"
+    | "trust"
+    | "community"
+    | "history"
+    | "nearby";
 };
 
-export const galleryItems: readonly GalleryItem[] = [];
+const galleryLaunch = {
+  status: "published",
+  publishedOn: "2026-12-16",
+} as const;
+
+export const galleryItems: readonly GalleryItem[] = [
+  {
+    ...galleryLaunch,
+    id: "devi-shrine",
+    image: "bhramariDeviShrine",
+    category: "darshan",
+  },
+  {
+    ...galleryLaunch,
+    id: "temple-roof",
+    image: "templeRoofAndBanyan",
+    category: "temple",
+  },
+  {
+    ...galleryLaunch,
+    id: "entrance-sign",
+    image: "bodaganjEntranceSign",
+    category: "temple",
+  },
+  {
+    ...galleryLaunch,
+    id: "joined-banyan",
+    image: "bodaganjBanyan",
+    category: "temple",
+  },
+  {
+    ...galleryLaunch,
+    id: "garlanded-figures",
+    image: "garlandedFigures",
+    category: "temple",
+  },
+  {
+    ...galleryLaunch,
+    id: "vermilion-shrine",
+    image: "vermilionShrine",
+    category: "darshan",
+  },
+  {
+    ...galleryLaunch,
+    id: "banyan-and-shrine-archive",
+    image: "bodaganjBanyanArchive",
+    category: "temple",
+  },
+  {
+    ...galleryLaunch,
+    id: "jalpesh-entrance",
+    image: "jalpeshTempleEntrance",
+    category: "nearby",
+  },
+  {
+    ...galleryLaunch,
+    id: "teesta-river",
+    image: "gajoldobaTeesta",
+    category: "nearby",
+  },
+  {
+    ...galleryLaunch,
+    id: "barrage-approach",
+    image: "gajoldobaBarrageApproach",
+    category: "nearby",
+  },
+];
 
 export function getPublishedGallery(day: CalendarDate, items = galleryItems) {
   return publishedOn(items, day)

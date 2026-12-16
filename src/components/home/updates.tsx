@@ -1,6 +1,7 @@
 import { Megaphone } from "lucide-react";
 import Link from "next/link";
 import { PageContainer, SectionHeading } from "@/components/layout/page-layout";
+import { PhotoCredits } from "@/components/media/photo-credits";
 import { TempleImage } from "@/components/media/temple-image";
 import { TextLink } from "@/components/ui/links";
 import { DecorativeDivider } from "@/components/ui/ornament";
@@ -77,8 +78,11 @@ export function HomeMedia({ events }: { events: readonly TempleEvent[] }) {
                 <li key={id}>
                   <TempleImage
                     asset={image}
-                    sizes="(min-width: 48rem) 23vw, 45vw"
+                    sizes={
+                      events.length ? "(min-width: 48rem) 23vw, 45vw" : "45vw"
+                    }
                     ratio={4 / 3}
+                    fit="contain"
                     showCaption
                   />
                 </li>
@@ -87,6 +91,7 @@ export function HomeMedia({ events }: { events: readonly TempleEvent[] }) {
             <TextLink href={routes.gallery.href}>
               {homeContent.galleryLink}
             </TextLink>
+            <PhotoCredits photos={photos} />
           </section>
         )}
       </PageContainer>

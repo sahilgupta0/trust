@@ -45,13 +45,15 @@ export function PhotoGallery({
           <li key={id}>
             <a
               href={image.src}
+              className={styles.photoLink}
               aria-label={`View larger: ${image.caption}`}
               onClick={(event) => showImage(event, index)}
             >
               <TempleImage
                 asset={image}
-                sizes="(min-width: 64rem) 24rem, (min-width: 30rem) 46vw, 95vw"
+                sizes="(min-width: 77rem) 23rem, (min-width: 56rem) 30vw, (min-width: 32rem) 45vw, 90vw"
                 ratio={4 / 3}
+                fit="contain"
                 showCaption
               />
               <Maximize2
@@ -88,13 +90,15 @@ export function PhotoGallery({
           </button>
         </div>
         {image && (
-          <TempleImage
-            asset={image}
-            sizes="(min-width: 64rem) 55rem, 90vw"
-            ratio={4 / 3}
-            fit="contain"
-            showCaption
-          />
+          <div className={styles.dialogPhoto}>
+            <TempleImage
+              asset={image}
+              sizes="(min-width: 64rem) 55rem, 90vw"
+              ratio={4 / 3}
+              fit="contain"
+              showCaption
+            />
+          </div>
         )}
         {images.length > 1 && (
           <div className={styles.dialogBar}>

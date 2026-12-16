@@ -44,6 +44,7 @@ export default async function SectionPage({ params }: SectionPageProps) {
   if (!page) notFound();
 
   const { label, href, key, content } = page;
+  const compact = key === "faqs";
   const group = primaryNavigation.find(({ route }) => route === key);
   const parent = primaryNavigation.find(({ route }) =>
     href.startsWith(`${routes[route].href}/`),
@@ -61,8 +62,9 @@ export default async function SectionPage({ params }: SectionPageProps) {
         }
         current={content.title ?? label}
         summary={content.summary}
+        compact={compact}
       />
-      <Section>
+      <Section className={compact ? styles.compactSection : undefined}>
         <PageContainer
           reading={!ServiceView}
           className={ServiceView ? styles.serviceBody : styles.body}
