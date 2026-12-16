@@ -2,6 +2,10 @@ import { site } from "./site";
 
 type ImagePath = `/images/${string}`;
 
+export function publicAssetPath(src: ImagePath): string {
+  return `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${src}`;
+}
+
 type PhotoAttribution = {
   source: string;
   sourceUrl: `https://${string}`;

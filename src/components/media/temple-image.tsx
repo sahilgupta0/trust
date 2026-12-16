@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState, type ReactNode } from "react";
-import type { ImageAsset } from "@/config/assets";
+import { publicAssetPath, type ImageAsset } from "@/config/assets";
 import { Lotus } from "@/components/ui/ornament";
 import styles from "./temple-image.module.css";
 
@@ -26,7 +26,9 @@ export function TempleImage({
   fallback,
 }: TempleImageProps) {
   const [failedSource, setFailedSource] = useState<string>();
-  const showImage = asset.status === "approved" && asset.src !== failedSource;
+  const src =
+    asset.status === "approved" ? publicAssetPath(asset.src) : undefined;
+  const showImage = src !== undefined && src !== failedSource;
 
   return (
     <figure
@@ -34,15 +36,15 @@ export function TempleImage({
       aria-hidden={asset.alt === "" && !showCaption ? true : undefined}
     >
       <div className={styles.frame} style={{ aspectRatio: ratio }}>
-        {showImage ? (
+        {showImage && src ? (
           <Image
             fill
-            src={asset.src}
+            src={src}
             alt={asset.alt}
             sizes={sizes}
             preload={priority}
             style={{ objectFit: fit, objectPosition: asset.focalPoint }}
-            onError={() => setFailedSource(asset.src)}
+            onError={() => setFailedSource(src)}
           />
         ) : (
           <div className={styles.fallback}>{fallback ?? <Lotus />}</div>

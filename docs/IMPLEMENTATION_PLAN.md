@@ -205,3 +205,9 @@ The map and driving directions use the public Bodaganj temple listing in Google 
 **Status.** Complete. Removed request-time rendering from pages that GitHub Pages must export at build time. Published event details now declare their static slugs; an unpublished placeholder keeps the export valid while the event list is empty. Replaced the unsupported Next.js configuration redirect with a static route-level redirect, and aligned the workflow with the project's Node.js 24 requirement.
 
 **Verification.** The GitHub Pages configuration (`output: "export"` and unoptimized images) built successfully, as did the regular production build. Lint, strict TypeScript, 12 unit tests and 31 browser tests passed. Changed files pass Prettier. The repository-wide `npm run format:check` still reports pre-existing formatting issues in unrelated files.
+
+### GitHub Pages image paths
+
+**Status.** Complete. Public image URLs, gallery links and the site icon use the repository base path supplied by the Pages workflow, so images resolve from `/trust/images/` rather than the domain root.
+
+**Verification.** The exported gallery HTML contains 22 base-path-prefixed image URLs and no root-relative image URLs. The deployed image URL returns HTTP 200; the incorrect domain-root URL returns 404. Lint, strict TypeScript, 13 unit tests, the production build and 31 browser tests passed.

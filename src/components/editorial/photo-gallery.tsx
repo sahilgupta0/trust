@@ -2,6 +2,7 @@
 
 import { ChevronLeft, ChevronRight, Maximize2, X } from "lucide-react";
 import { useId, useRef, useState, type MouseEvent } from "react";
+import { publicAssetPath } from "@/config/assets";
 import { TempleImage } from "@/components/media/temple-image";
 import type { PublicPhotograph } from "@/content/media";
 import styles from "./photo-gallery.module.css";
@@ -44,7 +45,7 @@ export function PhotoGallery({
         {images.map(({ id, image }, index) => (
           <li key={id}>
             <a
-              href={image.src}
+              href={publicAssetPath(image.src)}
               className={styles.photoLink}
               aria-label={`View larger: ${image.caption}`}
               onClick={(event) => showImage(event, index)}

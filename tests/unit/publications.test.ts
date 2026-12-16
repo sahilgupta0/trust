@@ -7,8 +7,8 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { describe, expect, it } from "vitest";
-import { approvedImage, assets } from "@/config/assets";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { approvedImage, assets, publicAssetPath } from "@/config/assets";
 import {
   publicationFiles,
   type PublicationFile,
@@ -41,6 +41,18 @@ const event: TempleEvent = {
   endsAt: "12:00",
   state: "scheduled",
 };
+
+afterEach(() => vi.unstubAllEnvs());
+
+describe("public asset paths", () => {
+  it("adds the GitHub Pages base path when configured", () => {
+    const src = "/images/gallery/temple/temple-roof-and-banyan.webp";
+    expect(publicAssetPath(src)).toBe(src);
+
+    vi.stubEnv("NEXT_PUBLIC_BASE_PATH", "/trust");
+    expect(publicAssetPath(src)).toBe(`/trust${src}`);
+  });
+});
 
 describe("editorial listings", () => {
   it("uses India time for events and preserves explicit schedule changes", () => {

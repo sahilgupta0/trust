@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { assets } from "./assets";
+import { assets, publicAssetPath } from "./assets";
 import { site } from "./site";
 
 export const defaultMetadata: Metadata = {
@@ -7,7 +7,7 @@ export const defaultMetadata: Metadata = {
   description: `Information for devotees and pilgrims from ${site.name} in ${site.locality}.`,
   icons: {
     icon: {
-      url: assets.siteIcon.src,
+      url: publicAssetPath(assets.siteIcon.src),
       sizes: `${assets.siteIcon.width}x${assets.siteIcon.height}`,
       type: "image/png",
     },
