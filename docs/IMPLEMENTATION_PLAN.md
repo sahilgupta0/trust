@@ -199,3 +199,9 @@ The map and driving directions use the public Bodaganj temple listing in Google 
 **Status.** Complete. The photo cards and enlarged viewer display their captions. An expandable Photo credits section below each gallery or preview lists the photographers, sources and licenses.
 
 **Verification.** Lint, strict TypeScript, formatting, the production build, 12 unit tests and 31 Chrome browser tests passed. The refreshed localhost preview verified the captions and expandable credits on all three pages with gallery photos at 320px.
+
+### GitHub Pages static-export build
+
+**Status.** Complete. Removed request-time rendering from pages that GitHub Pages must export at build time. Published event details now declare their static slugs; an unpublished placeholder keeps the export valid while the event list is empty. Replaced the unsupported Next.js configuration redirect with a static route-level redirect, and aligned the workflow with the project's Node.js 24 requirement.
+
+**Verification.** The GitHub Pages configuration (`output: "export"` and unoptimized images) built successfully, as did the regular production build. Lint, strict TypeScript, 12 unit tests and 31 browser tests passed. Changed files pass Prettier. The repository-wide `npm run format:check` still reports pre-existing formatting issues in unrelated files.

@@ -5,11 +5,22 @@ import { EventDetail } from "@/components/editorial/details";
 import { events, publicEditorialRecords } from "@/content/media";
 import { templeDate } from "@/content/publication";
 
-export const dynamic = "force-dynamic";
+export const dynamicParams = false;
 
 type Props = { params: Promise<{ slug: string }> };
 
+const noPublishedEventsSlug = "__no-published-events__";
+
+export function generateStaticParams() {
+  const today = templeDate(new Date());
+  const slugs = publicEditorialRecords(events, today).map(({ slug }) => ({
+    slug,
+  }));
+  return slugs.length ? slugs : [{ slug: noPublishedEventsSlug }];
+}
+
 const loadEvent = cache((slug: string) => {
+  if (slug === noPublishedEventsSlug) notFound();
   const now = new Date();
   const item = publicEditorialRecords(events, templeDate(now)).find(
     (entry) => entry.slug === slug,
