@@ -1,19 +1,14 @@
 import { notices, type Notice } from "./home";
-import {
-  announcements,
-  events,
-  type Announcement,
-  type TempleEvent,
-} from "./media";
+import { events, type TempleEvent } from "./media";
+import { eventIndex } from "./media-index";
 import { templeDate } from "./publication";
 
 type HomeFeeds = {
   notices: readonly Notice[];
   events: readonly TempleEvent[];
-  announcements: readonly Announcement[];
 };
 
-const homeFeeds: HomeFeeds = { notices, events, announcements };
+const homeFeeds: HomeFeeds = { notices, events };
 
 export function getHomeUpdates(now: Date, feeds = homeFeeds) {
   const today = templeDate(now);
@@ -31,23 +26,8 @@ export function getHomeUpdates(now: Date, feeds = homeFeeds) {
           return first.priority === "important" ? -1 : 1;
         return second.publishedOn.localeCompare(first.publishedOn);
       }),
-    events: feeds.events
-      .filter(
-        (event) =>
-          event.status === "published" &&
-          event.publishedOn <= today &&
-          event.state === "scheduled" &&
-          (event.endsOn ?? event.startsOn) >= today,
-      )
-      .sort((first, second) => first.startsOn.localeCompare(second.startsOn))
-      .slice(0, 3),
-    announcements: feeds.announcements
-      .filter(
-        (item) => item.status === "published" && item.publishedOn <= today,
-      )
-      .sort((first, second) =>
-        second.publishedOn.localeCompare(first.publishedOn),
-      )
-      .slice(0, 3),
+    events: eventIndex(feeds.events, now)
+      .upcoming.slice(0, 3)
+      .map(({ item }) => item),
   };
 }

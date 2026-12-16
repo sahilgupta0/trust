@@ -1,6 +1,6 @@
 # Trishota Bhramari Devi Shakti Peeth Trust
 
-Next.js App Router website for the Trust in Bodaganj, Jalpaiguri. The site includes a responsive homepage and dedicated pages for the Peeth’s history, the Peeth, the Trust and its trustees. Homepage notices, events and announcements use local publication records.
+Next.js App Router website for the Trust in Bodaganj, Jalpaiguri. The site includes a responsive homepage and dedicated pages for the Peeth’s history, the Peeth, the Trust and its trustees. Homepage notices, events and announcements use local publication records. Darshan, worship, donations and pilgrimage pages use the same shared layout. The media and public information sections provide listings, detail pages, approved downloads, an archive and draft policy templates. The enquiry and volunteering pages prepare drafts for the visitor’s email app.
 
 ## Local development
 

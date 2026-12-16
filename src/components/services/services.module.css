@@ -1,0 +1,256 @@
+.section {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+  min-inline-size: 0;
+}
+
+.section h2,
+.panel h2 {
+  font-size: clamp(var(--text-subtitle), 1.4rem + 1.5vw, 2.95rem);
+  text-wrap: pretty;
+}
+
+.section p,
+.panel p {
+  max-inline-size: var(--measure);
+  overflow-wrap: anywhere;
+}
+
+.section p > a {
+  display: inline-block;
+  padding-block: var(--space-1);
+  min-block-size: 1.75rem;
+}
+
+.notice {
+  inline-size: 100%;
+  background: var(--section-bg);
+  border-inline-start: 3px solid var(--ornament);
+  padding: var(--space-4) var(--space-5);
+}
+
+.panel {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: var(--space-3);
+  min-inline-size: 0;
+  padding: clamp(var(--space-4), 1rem + 1.2vw, var(--space-8));
+  border: 1px solid var(--border);
+  border-block-start: 2px solid var(--ornament);
+  background: var(--section-bg);
+  overflow-wrap: anywhere;
+}
+
+.panel figure,
+.panel > div {
+  inline-size: 100%;
+}
+
+.split,
+.enquiryLayout,
+.faqLayout {
+  display: grid;
+  gap: var(--space-8) var(--space-12);
+  align-items: start;
+}
+
+.directory,
+.records {
+  display: grid;
+  inline-size: 100%;
+  gap: var(--space-4);
+  list-style: none;
+}
+
+.directory h3 {
+  text-wrap: pretty;
+}
+
+.directory h3 a {
+  font-weight: inherit;
+  min-block-size: var(--control-height);
+}
+
+.directory p {
+  color: var(--muted);
+}
+
+.actions,
+.inlineList {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: var(--space-5);
+  row-gap: var(--space-2);
+  list-style: none;
+}
+
+.bullets {
+  padding-inline-start: var(--space-5);
+}
+
+.bullets li + li {
+  margin-block-start: var(--space-2);
+}
+
+.secondary {
+  color: var(--muted);
+}
+
+.table,
+.facts {
+  inline-size: min(100%, 52rem);
+  border-collapse: collapse;
+  overflow-wrap: anywhere;
+}
+
+.table caption {
+  padding: var(--space-2) 0;
+  color: var(--muted);
+  text-align: start;
+}
+
+.table thead {
+  background: var(--section-bg);
+  color: var(--heading);
+}
+
+.table th,
+.table td {
+  border-block-end: 1px solid var(--border);
+  padding: var(--space-3);
+  text-align: start;
+  vertical-align: top;
+}
+
+.table th {
+  font-weight: 650;
+}
+
+.facts {
+  display: grid;
+  gap: var(--space-3);
+  border-block-start: 1px solid var(--border);
+}
+
+.facts > div {
+  padding-block: var(--space-3);
+  border-block-end: 1px solid var(--border);
+}
+
+.facts dt {
+  color: var(--heading);
+  font-weight: 650;
+}
+
+.facts dd {
+  margin-block-start: var(--space-1);
+}
+
+.faqGroups {
+  display: grid;
+  gap: var(--space-6);
+  min-inline-size: 0;
+}
+
+.faqGroups h2 {
+  scroll-margin-block-start: var(--space-4);
+}
+
+.topicLinks {
+  display: grid;
+  inline-size: 100%;
+}
+
+.topicLinks a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2rem;
+}
+
+.accordion {
+  inline-size: 100%;
+  border-block-start: 1px solid var(--border);
+}
+
+.accordion details {
+  border-block-end: 1px solid var(--border);
+}
+
+.accordion summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-block-size: var(--control-height);
+  padding: var(--space-3) var(--space-4);
+  color: var(--heading);
+  cursor: pointer;
+  font-weight: 650;
+  list-style: none;
+}
+
+.accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+.accordion summary:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+
+.accordion summary:hover,
+.accordion details[open] {
+  background: var(--section-bg);
+}
+
+.accordion summary svg {
+  flex: none;
+  transition: transform var(--duration);
+}
+
+.accordion details[open] summary svg {
+  transform: rotate(180deg);
+}
+
+.answer {
+  padding: 0 var(--space-4) var(--space-3);
+}
+
+.answer a {
+  margin-block-start: var(--space-2);
+}
+
+@media (min-width: 48rem) {
+  .split,
+  .directory,
+  .records {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .facts > div {
+    display: grid;
+    grid-template-columns: minmax(8rem, 1fr) minmax(0, 3fr);
+    column-gap: var(--space-4);
+  }
+
+  .facts dd {
+    margin-block-start: 0;
+  }
+
+  .enquiryLayout {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+
+  .faqLayout {
+    grid-template-columns: minmax(12rem, 1fr) minmax(0, 2.75fr);
+  }
+}
+
+@media (min-width: 66rem) {
+  .directory {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

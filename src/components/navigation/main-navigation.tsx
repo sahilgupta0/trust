@@ -3,8 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { PageContainer } from "@/components/layout/page-layout";
-import { ButtonLink } from "@/components/ui/links";
-import { primaryNavigation, routes, type RouteKey } from "@/config/navigation";
+import { primaryNavigation, type RouteKey } from "@/config/navigation";
 import { DesktopDropdown } from "./desktop-dropdown";
 import { MobileNavigation } from "./mobile-navigation";
 import { NavigationLink } from "./navigation-link";
@@ -63,13 +62,6 @@ export function MainNavigation() {
               ),
             )}
           </ul>
-          <ButtonLink
-            href={routes.donate.href}
-            variant="gold"
-            onNavigate={() => setExpanded(null)}
-          >
-            {routes.donate.label}
-          </ButtonLink>
         </nav>
         <MobileNavigation pathname={pathname} />
       </PageContainer>

@@ -8,7 +8,6 @@ import {
   type NavigationGroup,
   type RouteKey,
 } from "@/config/navigation";
-import { ButtonLink } from "@/components/ui/links";
 import { NavigationLink } from "./navigation-link";
 import styles from "./navigation.module.css";
 
@@ -140,13 +139,6 @@ export function MobileNavigation({ pathname }: MobileNavigationProps) {
           )}
           Menu
         </button>
-        <ButtonLink
-          href={routes.donate.href}
-          variant="gold"
-          onNavigate={() => close(true)}
-        >
-          {routes.donate.label}
-        </ButtonLink>
       </div>
       <ul id={panelId} hidden={!open} className={styles.mobilePanel}>
         {primaryNavigation.map((group) => (

@@ -1,6 +1,5 @@
 import { donationPages } from "./donations";
-import { informationPages } from "./information";
-import { mediaPages } from "./media";
+import { faqSummary } from "./faqs";
 import type { PageContent } from "./page-content";
 import { visitPages } from "./visit";
 import { worshipPages } from "./worship";
@@ -8,16 +7,19 @@ import {
   routes,
   type InstitutionalRouteKey,
   type PublicRouteKey,
+  type PublicationRouteKey,
 } from "@/config/navigation";
 
-type DirectoryRouteKey = Exclude<PublicRouteKey, InstitutionalRouteKey>;
+type DirectoryRouteKey = Exclude<
+  PublicRouteKey,
+  InstitutionalRouteKey | PublicationRouteKey
+>;
 
 export const pages: Record<DirectoryRouteKey, PageContent> = {
   ...worshipPages,
   ...donationPages,
   ...visitPages,
-  ...mediaPages,
-  ...informationPages,
+  faqs: { summary: faqSummary },
 };
 
 export const pageEntries = (Object.keys(pages) as DirectoryRouteKey[]).map(

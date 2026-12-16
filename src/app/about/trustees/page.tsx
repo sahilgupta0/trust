@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { InstitutionalPage } from "@/components/institution/institutional-page";
 import { SectionHeading } from "@/components/layout/page-layout";
 import { TempleImage } from "@/components/media/temple-image";
-import { TextLink } from "@/components/ui/links";
 import { approvedImage, assets } from "@/config/assets";
 import { routes } from "@/config/navigation";
 import { getTrustees, institution } from "@/content/institution";
@@ -19,12 +18,11 @@ export default function TrusteesPage() {
     <InstitutionalPage
       route="trustees"
       summary={institution.trustees.summary}
-      related={["trust", "contact"]}
+      related={["trust"]}
     >
       {trustees.length === 0 ? (
         <div className={styles.panel}>
           <p>{institution.trustees.pending}</p>
-          <TextLink href={routes.contact.href}>{routes.contact.label}</TextLink>
         </div>
       ) : (
         <ul className={styles.trustees}>

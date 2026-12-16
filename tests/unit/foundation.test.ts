@@ -8,6 +8,7 @@ import {
   footerPolicies,
   institutionalRoutes,
   primaryNavigation,
+  publicationRoutes,
   routes,
   utilityNavigation,
 } from "@/config/navigation";
@@ -21,11 +22,16 @@ describe("public website configuration", () => {
       destinations.length,
     );
     expect(pageEntries).toHaveLength(
-      destinations.length - 1 - institutionalRoutes.length,
+      destinations.length -
+        1 -
+        institutionalRoutes.length -
+        publicationRoutes.length,
     );
     const dedicated = new Set<string>([
       routes.home.href,
-      ...institutionalRoutes.map((key) => routes[key].href),
+      ...[...institutionalRoutes, ...publicationRoutes].map(
+        (key) => routes[key].href,
+      ),
     ]);
     for (const { href, label } of destinations) {
       if (dedicated.has(href)) continue;

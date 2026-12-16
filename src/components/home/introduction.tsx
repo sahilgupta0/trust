@@ -1,12 +1,4 @@
-import {
-  CalendarDays,
-  Clock3,
-  HandHeart,
-  Mail,
-  MapPin,
-  Flame,
-} from "lucide-react";
-import Link from "next/link";
+import { Clock3 } from "lucide-react";
 import { TrustRegistration } from "@/components/layout/contact-details";
 import {
   PageContainer,
@@ -20,42 +12,10 @@ import { approvedImage, assets } from "@/config/assets";
 import { routes } from "@/config/navigation";
 import { site } from "@/config/site";
 import { trisrotaTradition } from "@/content/history";
-import { homeContent, homeShortcuts } from "@/content/home";
+import { homeContent } from "@/content/home";
 import { institution, trustProfile } from "@/content/institution";
-import { approvedWorshipTimings, worshipPages } from "@/content/worship";
+import { approvedWorshipSchedule, weeklyPujaSummary } from "@/content/worship";
 import styles from "./home.module.css";
-
-const icons = {
-  timings: Clock3,
-  worship: Flame,
-  donate: HandHeart,
-  visit: MapPin,
-  events: CalendarDays,
-  contact: Mail,
-};
-
-export function QuickActions() {
-  return (
-    <nav aria-label="Essential visit information" className={styles.shortcuts}>
-      <PageContainer>
-        <ul>
-          {homeShortcuts.map((item) => {
-            const Icon = icons[item.route];
-            const route = routes[item.route];
-            return (
-              <li key={item.route}>
-                <Link href={route.href}>
-                  <Icon size={24} strokeWidth={1.6} aria-hidden="true" />
-                  {"label" in item ? item.label : route.label}
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      </PageContainer>
-    </nav>
-  );
-}
 
 export function WelcomeSection() {
   const image = approvedImage(assets.temple) ?? approvedImage(assets.deity);
@@ -103,31 +63,21 @@ export function DailyWorship() {
           <SectionHeading id="daily-worship">
             {homeContent.worshipHeading}
           </SectionHeading>
-          <p>{homeContent.worshipAdvisory}</p>
-          <TextLink href={routes.timings.href}>
-            {homeContent.timingLink}
-          </TextLink>
+          <p>{weeklyPujaSummary}</p>
+          <TextLink href={routes.pujas.href}>Puja and seva schedule</TextLink>
         </div>
         <div className={styles.servicePanel}>
           <Clock3 size={27} strokeWidth={1.5} aria-hidden="true" />
           <h3>{routes.timings.label}</h3>
-          {approvedWorshipTimings.length > 0 ? (
-            <dl className={styles.timings}>
-              {approvedWorshipTimings.map(({ observance, hours }) => (
-                <div key={observance}>
-                  <dt>{observance}</dt>
-                  <dd>{hours}</dd>
-                </div>
-              ))}
-            </dl>
-          ) : (
-            <>
-              <p>{worshipPages.timings.notice}</p>
-              <TextLink href={routes.contact.href}>
-                {routes.contact.label}
-              </TextLink>
-            </>
-          )}
+          <dl className={styles.timings}>
+            {approvedWorshipSchedule.daily.map(({ id, observance, hours }) => (
+              <div key={id}>
+                <dt>{observance}</dt>
+                <dd>{hours} IST</dd>
+              </div>
+            ))}
+          </dl>
+          <TextLink href={routes.timings.href}>{homeContent.timingLink}</TextLink>
         </div>
       </PageContainer>
     </Section>

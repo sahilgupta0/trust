@@ -11,3 +11,19 @@
 | [Siliguri Times, on-site report of the Bodaganj puja and fair, 31 January 2026](https://siliguritimes.com/annual-puja-and-fair-of-trisrota-maa-bhramari-devi-begins-in-bodaganj-rajganj/) | Evidence of the reported Magh Purnima observance and prasad distribution on that occasion. Future dates and arrangements await Trust confirmation.           |
 
 The history page attributes traditional accounts, records regional differences and links to the references. Trust editorial review of the sourced copy is pending before launch. The source images and other external media were excluded from the site. See the [approval register](CONTENT_REQUIREMENTS.md) for the outstanding materials.
+
+## Phase 3 travel and visitor information
+
+| Source                                                                                                                                                                      | Used for                                                                              |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| Trust project brief                                                                                                                                                         | The registered address near the temple, official email and availability requirements. |
+| [Jalpaiguri District tourism](https://jalpaiguri.gov.in/tourist-place/photography-tourism/)                                                                                 | Regional road, rail and airport context for Bodaganj.                                 |
+| [Northeast Frontier Railway Katihar Division system map](https://rb.indianrailways.gov.in/uploads/directorate/civil_engg/SystemMaps/2026/NFR%20KIR%20Divn%20Map%202026.pdf) | New Jalpaiguri Junction (NJP) and Jalpaiguri Road (JPE) as regional arrival points.   |
+| [Airports Authority of India, Bagdogra Airport](https://aai.aero/en/airports/bagdogra)                                                                                      | Name and regional location of the airport.                                            |
+| [Google Maps URLs](https://developers.google.com/maps/documentation/urls/get-started)                                                                                       | User-initiated directions using the registered address and optional origin.           |
+
+Regional references identify arrival points. Local transport, distances, journey times, a verified temple pin and confirmed visitor facilities await Trust input. The visitor guidelines distinguish general etiquette from official temple rules.
+
+## Phase 4 publication status
+
+The Trust project brief defines the editorial categories and policy review process. No Trust-approved event listings, articles, gallery photographs, recordings, downloadable guides, reports or tenders were supplied for publication. Historical reporting cited on the history page is retained there and does not establish a Trust event listing. The draft policies describe the current public site's email handoffs and payment availability. Trust operating decisions and legal review are recorded in the [approval register](CONTENT_REQUIREMENTS.md).

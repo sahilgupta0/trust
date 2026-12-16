@@ -27,3 +27,15 @@ Give controls visible keyboard focus and a comfortable touch target. Use text la
 - Keep the existing header and footer framing the homepage and institutional pages. Homepage shortcuts use compact icon-and-text links. Use paired editorial columns for related visitor information and a full-width maroon band for contributions.
 - The welcome header uses the established lotus-and-arch composition when the active photo list is empty. Approved photographs use `TempleImage`. When multiple approved slides exist, the full-width carousel has manual controls, readable captions and a text status update.
 - Use the history contents rail and reading measure for longer articles. Keep references with the article and Trust registration in a labelled facts panel. Use short availability messages where an empty list affects a visitor’s decision.
+
+## Service pages
+
+- Use the existing page banner and breadcrumbs for service routes. Use headings and text links for directories, plain callouts for unavailable details, and captioned tables with row and column headers for approved schedules and room information.
+- Show official contact and directions as links visitors choose to open. Keep suggestions separate from confirmed rules and procedures.
+- Group FAQs in native disclosure elements with visible keyboard focus. Label every enquiry field and link actionable validation messages to the field. Distinguish a draft the site prepared from an email a visitor chooses to send.
+
+## Media and public information
+
+- Use readable dated lists for news and events. A featured announcement uses an ivory panel and gold top border. Keep the event state textual and group upcoming, past and changed schedules.
+- Use captioned images at consistent thumbnail ratios. Gallery links open the registered photo with JavaScript disabled and enhance to a native modal dialog with previous, next, Escape and focus return. Audio uses native controls and manual playback.
+- Show each downloadable file's format and size. Use a labelled viewing link and offer downloading when authorized. Mark policy drafts with a callout before the policy text.

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { footerNavigation, footerPolicies, routes } from "@/config/navigation";
+import { footerNavigation, routes } from "@/config/navigation";
 import { site } from "@/config/site";
 import { socialLinks } from "@/config/social";
 import { BrandMark } from "./brand-mark";
@@ -43,10 +43,8 @@ export function SiteFooter() {
           </nav>
         ))}
         <div className={styles.group}>
-          <h2>
-            <Link href={routes.contact.href}>{routes.contact.label}</Link>
-          </h2>
-          <ContactDetails />
+          <h2>Contact the Trust</h2>
+          <ContactDetails office />
           <LocationMap />
           {socialLinks.length > 0 && (
             <ul aria-label="Official social media">
@@ -64,15 +62,6 @@ export function SiteFooter() {
           <small>
             © {year} {site.name}
           </small>
-          <nav aria-label="Policies">
-            <ul>
-              {footerPolicies.map((key) => (
-                <li key={key}>
-                  <Link href={routes[key].href}>{routes[key].label}</Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
         </PageContainer>
       </div>
     </footer>

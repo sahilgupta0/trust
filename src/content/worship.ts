@@ -1,26 +1,78 @@
+import type { assets } from "@/config/assets";
 import type { PageDirectory } from "./page-content";
+import type { CalendarDate } from "./publication";
+
+export const templeHours = "10:00 AM to 6:00 PM";
+export const templeHoursSummary = `The temple is open daily from ${templeHours} IST.`;
+export const weeklyPujaSummary =
+  "Puja is performed daily. Major puja and seva take place on Tuesdays and Saturdays.";
+export const worshipTimingAdvisory =
+  "For festival-day timings and prasad distribution times, check with the Trust before travelling.";
 
 export const worshipPages = {
-  worship: { summary: "Find information about darshan, puja and seva." },
+  worship: {
+    summary: "Darshan hours and recurring worship at Maa Bhramari Devi Temple.",
+  },
   timings: {
-    notice:
-      "Please contact the Trust for current darshan and worship timings before travelling.",
-    related: ["contact", "visit"],
+    summary: "Regular temple opening hours in India Standard Time (IST).",
+    related: ["pujas"],
   },
   pujas: {
-    notice:
-      "Please contact the Trust to ask about puja availability and arrangements.",
-    related: ["contact", "worship"],
-  },
-  sevas: {
-    notice: "Please contact the Trust to ask about seva opportunities.",
-    related: ["contact", "worship"],
+    summary: "Daily puja, weekly seva, lunar observances and Navaratri worship.",
   },
 } satisfies PageDirectory;
 
-export type WorshipTiming = {
+type WorshipTiming = {
+  id: string;
   observance: string;
   hours: string;
 };
 
-export const approvedWorshipTimings: readonly WorshipTiming[] = [];
+type ScheduleException = WorshipTiming & {
+  startsOn: CalendarDate;
+  endsOn?: CalendarDate;
+};
+
+type WorshipSchedule = {
+  daily: readonly WorshipTiming[];
+  exceptions: readonly ScheduleException[];
+  updatedOn?: CalendarDate;
+};
+
+export const approvedWorshipSchedule: WorshipSchedule = {
+  daily: [{ id: "temple-hours", observance: "Temple opening hours", hours: templeHours }],
+  exceptions: [],
+};
+
+type PujaObservance = { occasion: string; description: string };
+
+export const pujaObservances: readonly PujaObservance[] = [
+  { occasion: "Every day", description: "Daily puja is performed for Maa Bhramari Devi." },
+  { occasion: "Tuesdays and Saturdays", description: "Major puja and seva take place on these days." },
+  { occasion: "Purnima and Amavasya", description: "Prasad is distributed on the full moon (Purnima) and new moon (Amavasya)." },
+  { occasion: "Navaratri", description: "Special puja is held during Navaratri." },
+];
+
+export const maghPurnimaReport = {
+  description: "Siliguri Times reported a puja and fair for Magh Purnima in Bodaganj in 2026, with prasad arranged for devotees. Check with the Trust for dates and arrangements for future observances.",
+  source: {
+    label: "Siliguri Times report on the 2026 puja and fair",
+    href: "https://siliguritimes.com/annual-puja-and-fair-of-trisrota-maa-bhramari-devi-begins-in-bodaganj-rajganj/",
+  },
+} as const;
+
+type Puja = {
+  id: string;
+  name: string;
+  description: string;
+  availability?: string;
+  contribution?: string;
+  enquiryInstructions?: string;
+  significance?: string;
+  image?: keyof typeof assets;
+  duration?: string;
+  instructions?: string;
+  materials?: readonly string[];
+};
+
+export const approvedPujas: readonly Puja[] = [];

@@ -69,25 +69,7 @@
 }
 
 .bottomInner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: var(--space-1) var(--space-5);
   padding-block: var(--space-3);
-}
-
-.bottomInner ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 var(--space-4);
-}
-
-.bottomInner a {
-  display: inline-flex;
-  align-items: center;
-  min-block-size: 2rem;
-  color: inherit;
 }
 
 @media (min-width: 48rem) {

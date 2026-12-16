@@ -339,28 +339,6 @@
   border-block-start: 1px solid var(--border);
 }
 
-.mediaSummary {
-  display: grid;
-  gap: var(--space-3);
-  padding-block: var(--space-4);
-  border-block-end: 1px solid var(--border);
-}
-
-.mediaSummary p {
-  margin-block-start: var(--space-2);
-  color: var(--muted);
-}
-
-.mediaSummary figure {
-  max-inline-size: 15rem;
-}
-
-.date {
-  font-size: var(--text-small);
-  color: var(--muted);
-  font-weight: 650;
-}
-
 .gallery {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

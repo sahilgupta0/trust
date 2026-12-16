@@ -4,33 +4,14 @@ import { PageContainer, SectionHeading } from "@/components/layout/page-layout";
 import { TempleImage } from "@/components/media/temple-image";
 import { TextLink } from "@/components/ui/links";
 import { DecorativeDivider } from "@/components/ui/ornament";
-import { approvedImage, assets } from "@/config/assets";
+import {
+  PublicationCard,
+  PublicationDate,
+} from "@/components/editorial/publication-card";
 import { routes } from "@/config/navigation";
 import { homeContent, type Notice } from "@/content/home";
-import {
-  getHomeGallery,
-  mediaPages,
-  type Announcement,
-  type TempleEvent,
-} from "@/content/media";
-import { readableDate, type CalendarDate } from "@/content/publication";
+import { eventHref, getHomeGallery, type TempleEvent } from "@/content/media";
 import styles from "./home.module.css";
-
-type DateRangeProps = { start: CalendarDate; end?: CalendarDate };
-
-function DateRange({ start, end }: DateRangeProps) {
-  return (
-    <span className={styles.date}>
-      <time dateTime={start}>{readableDate(start)}</time>
-      {end && end !== start && (
-        <>
-          {" "}
-          – <time dateTime={end}>{readableDate(end)}</time>
-        </>
-      )}
-    </span>
-  );
-}
 
 export function NoticeStrip({ notices }: { notices: readonly Notice[] }) {
   if (notices.length === 0) return null;
@@ -48,7 +29,7 @@ export function NoticeStrip({ notices }: { notices: readonly Notice[] }) {
               ) : (
                 <span>{title}</span>
               )}
-              <DateRange start={publishedOn} />
+              <PublicationDate start={publishedOn} />
             </li>
           ))}
         </ul>
@@ -57,116 +38,47 @@ export function NoticeStrip({ notices }: { notices: readonly Notice[] }) {
   );
 }
 
-function MediaSummary({
-  item,
-  start,
-  end,
-  event = false,
-}: {
-  item: Announcement;
-  start: CalendarDate;
-  end?: CalendarDate;
-  event?: boolean;
-}) {
-  const { image, title, summary, href } = item;
-  const photo = image && approvedImage(assets[image]);
-  return (
-    <article className={styles.mediaSummary}>
-      {photo && (
-        <TempleImage
-          asset={photo}
-          sizes="(min-width: 48rem) 13rem, 80vw"
-          ratio={4 / 3}
-        />
-      )}
-      <div>
-        <DateRange start={start} end={end} />
-        <h3>{title}</h3>
-        <p>{summary}</p>
-        <TextLink
-          href={href}
-          aria-label={`${event ? "Event details" : "Read more"}: ${title}`}
-        >
-          {event ? "Event Details" : "Read More"}
-        </TextLink>
-      </div>
-    </article>
-  );
-}
-
-export function UpcomingEvents({ events }: { events: readonly TempleEvent[] }) {
-  return (
-    <section className={styles.prose} aria-labelledby="home-events">
-      <DecorativeDivider />
-      <SectionHeading id="home-events">
-        {homeContent.eventHeading}
-      </SectionHeading>
-      {events.length > 0 ? (
-        <div className={styles.mediaList}>
-          {events.map((event) => (
-            <MediaSummary
-              key={event.id}
-              item={event}
-              start={event.startsOn}
-              end={event.endsOn}
-              event
-            />
-          ))}
-        </div>
-      ) : (
-        <p>{mediaPages.events.notice}</p>
-      )}
-      <TextLink href={routes.events.href}>{routes.events.label}</TextLink>
-    </section>
-  );
-}
-
-export function LatestNews({
-  announcements,
-}: {
-  announcements: readonly Announcement[];
-}) {
-  return (
-    <section className={styles.prose} aria-labelledby="home-news">
-      <DecorativeDivider />
-      <SectionHeading id="home-news">{routes.news.label}</SectionHeading>
-      {announcements.length > 0 ? (
-        <div className={styles.mediaList}>
-          {announcements.map((item) => (
-            <MediaSummary key={item.id} item={item} start={item.publishedOn} />
-          ))}
-        </div>
-      ) : (
-        <p>{mediaPages.news.notice}</p>
-      )}
-      <TextLink href={routes.news.href}>View News and Announcements</TextLink>
-    </section>
-  );
-}
-
-export function HomeGallery() {
+export function HomeMedia({ events }: { events: readonly TempleEvent[] }) {
   const photos = getHomeGallery();
+  if (!events.length && !photos.length) return null;
+
   return (
-    <section className={styles.prose} aria-labelledby="home-gallery">
-      <DecorativeDivider />
-      <SectionHeading id="home-gallery">{routes.gallery.label}</SectionHeading>
-      {photos.length > 0 ? (
-        <ul className={styles.gallery}>
-          {photos.map(({ id, image }) => (
-            <li key={id}>
-              <TempleImage
-                asset={image}
-                sizes="(min-width: 48rem) 23vw, 45vw"
-                ratio={4 / 3}
-                showCaption
-              />
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p>{mediaPages.gallery.notice}</p>
-      )}
-      <TextLink href={routes.gallery.href}>{homeContent.galleryLink}</TextLink>
-    </section>
+    <div className={styles.eventsBand}>
+      <PageContainer className={`${styles.content} ${styles.sectionPair}`}>
+        {events.length > 0 && (
+          <section className={styles.prose} aria-labelledby="home-events">
+            <DecorativeDivider />
+            <SectionHeading id="home-events">{homeContent.eventHeading}</SectionHeading>
+            <div className={styles.mediaList}>
+              {events.map((event) => (
+                <PublicationCard
+                  key={event.slug}
+                  href={eventHref(event.slug)}
+                  item={event}
+                  start={event.startsOn}
+                  end={event.endsOn}
+                  action="Event Details"
+                />
+              ))}
+            </div>
+            <TextLink href={routes.events.href}>{routes.events.label}</TextLink>
+          </section>
+        )}
+        {photos.length > 0 && (
+          <section className={styles.prose} aria-labelledby="home-gallery">
+            <DecorativeDivider />
+            <SectionHeading id="home-gallery">{routes.gallery.label}</SectionHeading>
+            <ul className={styles.gallery}>
+              {photos.map(({ id, image }) => (
+                <li key={id}>
+                  <TempleImage asset={image} sizes="(min-width: 48rem) 23vw, 45vw" ratio={4 / 3} showCaption />
+                </li>
+              ))}
+            </ul>
+            <TextLink href={routes.gallery.href}>{homeContent.galleryLink}</TextLink>
+          </section>
+        )}
+      </PageContainer>
+    </div>
   );
 }

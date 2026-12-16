@@ -1,6 +1,12 @@
-.body {
+.body,
+.serviceBody {
   display: grid;
   gap: var(--space-8);
+}
+
+.serviceBody {
+  max-inline-size: 72rem;
+  gap: var(--space-10);
 }
 
 .notice {
@@ -8,16 +14,6 @@
   background: var(--section-bg);
   border-inline-start: 3px solid var(--ornament);
   font-size: var(--text-lead);
-}
-
-.location {
-  display: grid;
-  gap: var(--space-3);
-  justify-items: start;
-}
-
-.location a {
-  color: var(--link);
 }
 
 .related h2 {
