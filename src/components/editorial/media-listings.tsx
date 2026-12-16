@@ -5,7 +5,12 @@ import {
 } from "@/components/services/service-layout";
 import { TextLink } from "@/components/ui/links";
 import { routes } from "@/config/navigation";
-import { eventHref, events, getPublishedGallery, mediaPages } from "@/content/media";
+import {
+  eventHref,
+  events,
+  getPublishedGallery,
+  mediaPages,
+} from "@/content/media";
 import { eventIndex, eventStatuses } from "@/content/media-index";
 import { templeDate } from "@/content/publication";
 import { EditorialFrame } from "./editorial-frame";

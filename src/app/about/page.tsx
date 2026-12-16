@@ -40,9 +40,7 @@ export default function AboutPage() {
           <SectionHeading id="about-trustees">
             {routes.trustees.label}
           </SectionHeading>
-          <p>
-            Find the Trust’s trustee directory and official contact information.
-          </p>
+          <p>Learn about the Trust’s trustees.</p>
           <TextLink href={routes.trustees.href}>
             View the Trustee Directory
           </TextLink>

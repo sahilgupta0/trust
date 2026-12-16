@@ -22,7 +22,7 @@ export default function HistoryPage() {
     <InstitutionalPage
       route="history"
       summary={historySummary}
-      related={["peeth", "worship", "visit"]}
+      related={["peeth", "pujas", "visit"]}
     >
       <div className={styles.history}>
         <nav aria-label="On this page" className={styles.contents}>

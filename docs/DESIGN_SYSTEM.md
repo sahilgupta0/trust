@@ -22,6 +22,8 @@
 
 Give controls visible keyboard focus and a comfortable touch target. Use text labels alongside icons when an action is unfamiliar. Mark Hindi text with `lang="hi"`. Respect reduced motion and allow navigation labels and contact information to wrap.
 
+The primary navigation uses a gold fill for the current page or section. Pointer hover adds a warm outline, an expanding underline and a slight lift to the link label. Submenu links use a warm fill and a short label slide. Menus use a brief entrance and controls compress slightly when pressed. Reduced motion keeps the same visual states with instant changes.
+
 ## Editorial layouts
 
 - Keep the existing header and footer framing the homepage and institutional pages. Homepage shortcuts use compact icon-and-text links. Use paired editorial columns for related visitor information and a full-width maroon band for contributions.
@@ -32,10 +34,10 @@ Give controls visible keyboard focus and a comfortable touch target. Use text la
 
 - Use the existing page banner and breadcrumbs for service routes. Use headings and text links for directories, plain callouts for unavailable details, and captioned tables with row and column headers for approved schedules and room information.
 - Show official contact and directions as links visitors choose to open. Keep suggestions separate from confirmed rules and procedures.
-- Group FAQs in native disclosure elements with visible keyboard focus. Label every enquiry field and link actionable validation messages to the field. Distinguish a draft the site prepared from an email a visitor chooses to send.
+- Show FAQs as a single list of native disclosures with visible keyboard focus. Use the footer for the Trust’s official contact.
 
 ## Media and public information
 
-- Use readable dated lists for news and events. A featured announcement uses an ivory panel and gold top border. Keep the event state textual and group upcoming, past and changed schedules.
-- Use captioned images at consistent thumbnail ratios. Gallery links open the registered photo with JavaScript disabled and enhance to a native modal dialog with previous, next, Escape and focus return. Audio uses native controls and manual playback.
+- Use readable dated lists for events. Keep the event state textual and group upcoming, past and changed schedules.
+- Use captioned images at consistent thumbnail ratios. Gallery links open the registered photo with JavaScript disabled and enhance to a native modal dialog with previous, next, Escape and focus return.
 - Show each downloadable file's format and size. Use a labelled viewing link and offer downloading when authorized. Mark policy drafts with a callout before the policy text.

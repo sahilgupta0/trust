@@ -7,30 +7,11 @@ import {
   approvedWorshipSchedule,
   maghPurnimaReport,
   pujaObservances,
-  templeHoursSummary,
-  weeklyPujaSummary,
+  pujaParticipationAdvice,
   worshipTimingAdvisory,
 } from "@/content/worship";
-import {
-  ServiceDirectory,
-  ServiceFacts,
-  ServiceSection,
-} from "./service-layout";
+import { ServiceFacts, ServiceSection } from "./service-layout";
 import styles from "./services.module.css";
-
-export function WorshipHome() {
-  return (
-    <ServiceSection id="worship-directory" heading="Darshan and Daily Worship">
-      <p>{templeHoursSummary} {weeklyPujaSummary}</p>
-      <ServiceDirectory
-        entries={[
-          { route: "timings", summary: "Regular temple hours and any dated changes." },
-          { route: "pujas", summary: "Weekly worship, prasad days and special puja." },
-        ]}
-      />
-    </ServiceSection>
-  );
-}
 
 export function DarshanTimings() {
   const { daily, exceptions, updatedOn } = approvedWorshipSchedule;
@@ -38,23 +19,23 @@ export function DarshanTimings() {
   return (
     <>
       <ServiceSection id="daily-darshan" heading="Daily Darshan and Worship">
-          <table className={styles.table}>
-            <caption>Regular temple timetable</caption>
-            <thead>
-              <tr>
-                <th scope="col">Observance</th>
-                <th scope="col">Local Time</th>
+        <table className={styles.table}>
+          <caption>Regular temple timetable</caption>
+          <thead>
+            <tr>
+              <th scope="col">Observance</th>
+              <th scope="col">Local Time</th>
+            </tr>
+          </thead>
+          <tbody>
+            {daily.map(({ id, observance, hours }) => (
+              <tr key={id}>
+                <th scope="row">{observance}</th>
+                <td>{hours}</td>
               </tr>
-            </thead>
-            <tbody>
-              {daily.map(({ id, observance, hours }) => (
-                <tr key={id}>
-                  <th scope="row">{observance}</th>
-                  <td>{hours}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+            ))}
+          </tbody>
+        </table>
       </ServiceSection>
       <ServiceSection id="festival-timings" heading="Festival Visits">
         {exceptions.length > 0 ? (
@@ -101,12 +82,23 @@ export function DarshanTimings() {
 export function PujaDirectory() {
   return (
     <>
-      <ServiceSection id="puja-observances" heading="When Puja and Seva Take Place">
-        <ServiceFacts entries={pujaObservances.map(({ occasion, description }) => [occasion, description])} />
+      <ServiceSection
+        id="puja-observances"
+        heading="When Puja and Seva Take Place"
+      >
+        <ServiceFacts
+          entries={pujaObservances.map(({ occasion, description }) => [
+            occasion,
+            description,
+          ])}
+        />
       </ServiceSection>
       <ServiceSection id="magh-purnima" heading="Magh Purnima in Bodaganj">
-        <p>{maghPurnimaReport.description}{" "}
-          <TextLink href={maghPurnimaReport.source.href}>{maghPurnimaReport.source.label}</TextLink>
+        <p>
+          {maghPurnimaReport.description}{" "}
+          <TextLink href={maghPurnimaReport.source.href}>
+            {maghPurnimaReport.source.label}
+          </TextLink>
         </p>
       </ServiceSection>
       {approvedPujas.length > 0 && (
@@ -146,9 +138,7 @@ export function PujaDirectory() {
         </ServiceSection>
       )}
       <ServiceSection id="puja-preparation" heading="Planning to Take Part">
-        <p>
-          For a particular puja or to take part in seva, email the Trust using the address in the footer with the date of your visit. Ask about the time and any offerings to bring.
-        </p>
+        <p>{pujaParticipationAdvice}</p>
       </ServiceSection>
     </>
   );

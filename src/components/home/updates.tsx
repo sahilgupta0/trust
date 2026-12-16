@@ -48,7 +48,9 @@ export function HomeMedia({ events }: { events: readonly TempleEvent[] }) {
         {events.length > 0 && (
           <section className={styles.prose} aria-labelledby="home-events">
             <DecorativeDivider />
-            <SectionHeading id="home-events">{homeContent.eventHeading}</SectionHeading>
+            <SectionHeading id="home-events">
+              {homeContent.eventHeading}
+            </SectionHeading>
             <div className={styles.mediaList}>
               {events.map((event) => (
                 <PublicationCard
@@ -67,15 +69,24 @@ export function HomeMedia({ events }: { events: readonly TempleEvent[] }) {
         {photos.length > 0 && (
           <section className={styles.prose} aria-labelledby="home-gallery">
             <DecorativeDivider />
-            <SectionHeading id="home-gallery">{routes.gallery.label}</SectionHeading>
+            <SectionHeading id="home-gallery">
+              {routes.gallery.label}
+            </SectionHeading>
             <ul className={styles.gallery}>
               {photos.map(({ id, image }) => (
                 <li key={id}>
-                  <TempleImage asset={image} sizes="(min-width: 48rem) 23vw, 45vw" ratio={4 / 3} showCaption />
+                  <TempleImage
+                    asset={image}
+                    sizes="(min-width: 48rem) 23vw, 45vw"
+                    ratio={4 / 3}
+                    showCaption
+                  />
                 </li>
               ))}
             </ul>
-            <TextLink href={routes.gallery.href}>{homeContent.galleryLink}</TextLink>
+            <TextLink href={routes.gallery.href}>
+              {homeContent.galleryLink}
+            </TextLink>
           </section>
         )}
       </PageContainer>

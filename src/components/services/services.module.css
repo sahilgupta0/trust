@@ -48,14 +48,6 @@
   inline-size: 100%;
 }
 
-.split,
-.enquiryLayout,
-.faqLayout {
-  display: grid;
-  gap: var(--space-8) var(--space-12);
-  align-items: start;
-}
-
 .directory,
 .records {
   display: grid;
@@ -149,29 +141,9 @@
   margin-block-start: var(--space-1);
 }
 
-.faqGroups {
-  display: grid;
-  gap: var(--space-6);
-  min-inline-size: 0;
-}
-
-.faqGroups h2 {
-  scroll-margin-block-start: var(--space-4);
-}
-
-.topicLinks {
-  display: grid;
-  inline-size: 100%;
-}
-
-.topicLinks a {
-  display: inline-flex;
-  align-items: center;
-  min-block-size: 2rem;
-}
-
 .accordion {
-  inline-size: 100%;
+  inline-size: min(100%, 52rem);
+  margin-inline: auto;
   border-block-start: 1px solid var(--border);
 }
 
@@ -219,12 +191,7 @@
   padding: 0 var(--space-4) var(--space-3);
 }
 
-.answer a {
-  margin-block-start: var(--space-2);
-}
-
 @media (min-width: 48rem) {
-  .split,
   .directory,
   .records {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -238,19 +205,5 @@
 
   .facts dd {
     margin-block-start: 0;
-  }
-
-  .enquiryLayout {
-    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-  }
-
-  .faqLayout {
-    grid-template-columns: minmax(12rem, 1fr) minmax(0, 2.75fr);
-  }
-}
-
-@media (min-width: 66rem) {
-  .directory {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }

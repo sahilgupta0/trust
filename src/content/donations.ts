@@ -3,7 +3,8 @@ import type { PageDirectory } from "./page-content";
 
 export const donationPages = {
   donations: {
-    summary: "Voluntary contributions to the Trust and current payment availability.",
+    summary:
+      "Voluntary contributions to the Trust and current payment availability.",
   },
 } satisfies PageDirectory;
 

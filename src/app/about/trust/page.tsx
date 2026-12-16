@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { InstitutionalPage } from "@/components/institution/institutional-page";
 import { TrustPurpose } from "@/components/institution/trust-purpose";
-import { ContactDetails } from "@/components/layout/contact-details";
+import { TrustRegistration } from "@/components/layout/contact-details";
 import { SectionHeading } from "@/components/layout/page-layout";
 import { TempleImage } from "@/components/media/temple-image";
 import { approvedImage, assets } from "@/config/assets";
 import { routes } from "@/config/navigation";
+import { site } from "@/config/site";
 import { institution, trustProfile } from "@/content/institution";
 import styles from "@/components/institution/institution.module.css";
 
@@ -23,7 +24,7 @@ export default function TrustPage() {
     <InstitutionalPage
       route="trust"
       summary={institution.trust.summary}
-      related={["trustees", "contact"]}
+      related={["trustees"]}
     >
       <div className={styles.history}>
         <section
@@ -36,9 +37,11 @@ export default function TrustPage() {
             </div>
           )}
           <SectionHeading id="trust-registration">
-            Registration and Contact
+            Trust Registration
           </SectionHeading>
-          <ContactDetails identity registration />
+          <p>{site.name}</p>
+          <TrustRegistration />
+          <address>{site.address}</address>
         </section>
         <article className={styles.article}>
           <TrustPurpose />

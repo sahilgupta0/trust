@@ -77,7 +77,9 @@ export function DailyWorship() {
               </div>
             ))}
           </dl>
-          <TextLink href={routes.timings.href}>{homeContent.timingLink}</TextLink>
+          <TextLink href={routes.timings.href}>
+            {homeContent.timingLink}
+          </TextLink>
         </div>
       </PageContainer>
     </Section>

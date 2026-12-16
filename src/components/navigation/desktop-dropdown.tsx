@@ -52,20 +52,28 @@ export function DesktopDropdown({
       }}
     >
       <div className={styles.desktopGroup}>
-        <NavigationLink
-          route={group.route}
-          pathname={pathname}
-          compactLabel={group.compactLabel}
-          onNavigate={onClose}
-        />
+        {!group.disclosureOnly && (
+          <NavigationLink
+            route={group.route}
+            pathname={pathname}
+            compactLabel={group.compactLabel}
+            onNavigate={onClose}
+          />
+        )}
         <button
           type="button"
+          className={group.disclosureOnly ? styles.fullToggle : undefined}
           aria-label={`${routes[group.route].label} submenu`}
           aria-expanded={expanded}
           aria-controls={panelId}
           onClick={onToggle}
           ref={trigger}
         >
+          {group.disclosureOnly && (
+            <span className={styles.linkLabel}>
+              {routes[group.route].label}
+            </span>
+          )}
           <ChevronDown size={15} aria-hidden="true" />
         </button>
       </div>

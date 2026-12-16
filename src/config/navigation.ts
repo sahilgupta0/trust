@@ -10,15 +10,14 @@ export const routes = {
   pujas: { label: "Pujas", href: "/darshan-puja-seva/pujas" },
   donations: { label: "Donations", href: "/donations" },
   visit: { label: "Plan Your Visit", href: "/plan-your-visit" },
-  travel: { label: "How to Reach", href: "/plan-your-visit/how-to-reach" },
   media: { label: "Events & Media", href: "/events-news-media" },
   events: { label: "Events & Festivals", href: "/events-news-media/events" },
-  gallery: { label: "Photo Gallery", href: "/events-news-media/gallery" },
+  gallery: { label: "Photos", href: "/events-news-media/gallery" },
   faqs: { label: "FAQs", href: "/faqs" },
 } as const;
 
 export type RouteKey = keyof typeof routes;
-export type PublicRouteKey = Exclude<RouteKey, "home">;
+export type PublicRouteKey = Exclude<RouteKey, "home" | "worship">;
 export const institutionalRoutes = [
   "history",
   "about",
@@ -41,16 +40,17 @@ export type NavigationGroup = {
   route: RouteKey;
   compactLabel?: string;
   children?: readonly RouteKey[];
+  disclosureOnly?: boolean;
 };
 
 export const primaryNavigation: readonly NavigationGroup[] = [
   { route: "home" },
   { route: "history", compactLabel: "History" },
   { route: "about", children: ["peeth", "trust", "trustees"] },
-  { route: "worship", children: ["timings", "pujas"] },
+  { route: "worship", children: ["timings", "pujas"], disclosureOnly: true },
   { route: "donations" },
-  { route: "visit", children: ["travel"] },
-  { route: "media", children: ["events", "gallery"] },
+  { route: "visit" },
+  { route: "gallery" },
   { route: "faqs" },
 ];
 

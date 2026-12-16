@@ -29,7 +29,6 @@ export async function GalleryPage({
     <EditorialFrame
       title={routes.gallery.label}
       summary={mediaPages.gallery.summary}
-      ancestors={["media"]}
     >
       {eligible.length > 0 && (
         <FilterLinks

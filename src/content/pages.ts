@@ -1,5 +1,4 @@
 import { donationPages } from "./donations";
-import { faqSummary } from "./faqs";
 import type { PageContent } from "./page-content";
 import { visitPages } from "./visit";
 import { worshipPages } from "./worship";
@@ -19,7 +18,7 @@ export const pages: Record<DirectoryRouteKey, PageContent> = {
   ...worshipPages,
   ...donationPages,
   ...visitPages,
-  faqs: { summary: faqSummary },
+  faqs: {},
 };
 
 export const pageEntries = (Object.keys(pages) as DirectoryRouteKey[]).map(

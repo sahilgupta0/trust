@@ -1,8 +1,27 @@
 .band {
-  background: var(--nav-bg);
-  color: var(--nav-text);
+  --nav-hover-surface: color-mix(
+    in srgb,
+    var(--ornament-on-dark) 12%,
+    transparent
+  );
+  --nav-hover-highlight: color-mix(
+    in srgb,
+    var(--ornament-on-dark) 15%,
+    transparent
+  );
+  --nav-item-radius: 0.625rem;
+  --nav-panel-radius: 0.875rem;
   --focus: var(--ornament-on-dark);
   --focus-inner: var(--nav-bg);
+
+  background: linear-gradient(
+    105deg,
+    var(--utility-bg),
+    var(--nav-bg) 48%,
+    var(--utility-bg)
+  );
+  border-block-end: 1px solid var(--ornament);
+  color: var(--nav-text);
 }
 
 .desktop {
@@ -11,76 +30,159 @@
 
 .desktopList {
   display: flex;
-  align-items: stretch;
-  justify-content: space-between;
-  align-self: stretch;
-  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(var(--space-2), 1.65vw, var(--space-8));
+  min-block-size: var(--nav-height);
+  padding-block: var(--space-3);
 }
 
 .desktopItem {
-  display: flex;
   position: relative;
+  border-radius: var(--nav-item-radius);
 }
 
-.desktopGroup {
+.desktopItem > a,
+.desktopGroup,
+.mobileDestination {
+  border: 1px solid transparent;
+  border-radius: var(--nav-item-radius);
+  color: inherit;
+}
+
+.desktopGroup,
+.mobileDestination {
   display: flex;
 }
 
 .desktopItem > a,
 .desktopGroup > a,
-.desktopGroup > button {
+.desktopGroup > button,
+.mobileDestination > a,
+.mobileDestination > button,
+.mobileChildren a,
+.menuToggle {
   display: inline-flex;
   align-items: center;
   min-block-size: var(--control-height);
-  padding-inline: var(--space-2);
-  color: var(--nav-text);
-  background: transparent;
-  border: 0;
+  color: inherit;
   text-decoration: none;
-  font-size: var(--text-small);
+}
+
+.desktopItem > a,
+.desktopGroup > a,
+.mobileDestination > a,
+.fullToggle,
+.menuToggle {
+  font-weight: 600;
+}
+
+.desktopItem > a,
+.desktopGroup > a,
+.desktopGroup > .fullToggle {
+  padding-inline: var(--space-3);
+  font-size: clamp(var(--text-small), 1.1vw, var(--text-base));
   white-space: nowrap;
 }
 
 .desktopGroup > a {
-  padding-inline-end: var(--space-1);
+  padding-inline-end: var(--space-2);
 }
 
-.desktopGroup > button {
+.desktopGroup > a,
+.mobileDestination > a {
+  border-start-start-radius: var(--nav-item-radius);
+  border-end-start-radius: var(--nav-item-radius);
+}
+
+.desktopGroup > button,
+.mobileDestination > button {
+  position: relative;
   justify-content: center;
-  padding-inline-start: var(--space-1);
-  min-inline-size: 1.65rem;
+  flex: none;
+  min-inline-size: var(--control-height);
+  border: 0;
+  border-start-end-radius: var(--nav-item-radius);
+  border-end-end-radius: var(--nav-item-radius);
+  background: transparent;
 }
 
-.desktopItem[data-active],
-.desktopItem > a[aria-current],
-.desktopGroup button[aria-expanded="true"],
-.desktopItem > a:hover,
-.desktopGroup > :hover {
-  background: var(--utility-bg);
+.desktopGroup > button:not(.fullToggle)::before,
+.mobileDestination > button:not(.fullToggle)::before {
+  position: absolute;
+  inset-inline-start: 0;
+  block-size: var(--space-4);
+  inline-size: 1px;
+  background: currentColor;
+  opacity: 0.26;
+  content: "";
 }
 
-.desktopItem > a[aria-current],
-.desktopGroup > a[aria-current] {
-  box-shadow: inset 0 -2px var(--ornament-on-dark);
+.desktopGroup > .fullToggle,
+.mobileDestination > .fullToggle {
+  flex: 1;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-inline: var(--space-3);
+  border-radius: var(--nav-item-radius);
+  text-align: start;
+}
+
+.desktopItem::after {
+  position: absolute;
+  inset-inline-start: 50%;
+  inset-block-end: calc(-1 * var(--space-2));
+  inline-size: min(75%, var(--space-20));
+  block-size: 2px;
+  border-radius: var(--nav-item-radius);
+  background: var(--ornament-on-dark);
+  content: "";
+  pointer-events: none;
+  translate: -50% 0;
+  scale: 0.28 1;
+  opacity: 0;
+}
+
+.desktopGroup:has(> button[aria-expanded="true"]) {
+  border-color: var(--border-on-dark);
+  background-color: var(--nav-hover-surface);
+  color: var(--ornament-on-dark);
+}
+
+.desktopItem[data-active]::after,
+.desktopItem:has(> a[aria-current="page"])::after {
+  opacity: 1;
+}
+
+.desktopItem > a[aria-current="page"],
+.desktopItem[data-active] > .desktopGroup,
+.mobilePanel > li:has([aria-current="page"]) > .mobileDestination {
+  border-color: var(--ornament-on-dark);
+  background-color: var(--action-bg);
+  color: var(--action-text);
+  --focus: var(--action-bg);
+  --focus-inner: var(--utility-bg);
 }
 
 .desktopPanel {
   position: absolute;
   z-index: var(--layer-dropdown);
-  inset-block-start: 100%;
+  inset-block-start: calc(100% + var(--space-3));
   inset-inline-start: 0;
-  min-inline-size: 13.5rem;
   width: max-content;
+  min-inline-size: 13.5rem;
   max-inline-size: min(24rem, 75vw);
+  padding: var(--space-2);
   border: 1px solid var(--border);
   border-block-start: 2px solid var(--ornament);
+  border-radius: var(--nav-panel-radius);
   background: var(--page-bg);
   box-shadow: var(--shadow-menu);
   --focus: var(--focus-on-light);
   --focus-inner: var(--page-bg);
 }
 
-.desktopItem:last-child .desktopPanel {
+.desktopItem:nth-last-child(-n + 2) .desktopPanel {
   inset-inline: auto 0;
 }
 
@@ -88,77 +190,76 @@
   display: flex;
   align-items: center;
   min-block-size: var(--control-height);
-  padding: var(--space-2) var(--space-4);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--nav-item-radius);
   color: var(--link);
   text-decoration: none;
 }
 
-.desktopPanel a:hover,
-.desktopPanel a[aria-current] {
-  background: var(--section-bg);
+.desktopPanel a[aria-current="page"],
+.desktopPanel a:active {
+  background-color: var(--section-bg);
+  box-shadow: inset 3px 0 var(--ornament);
   text-decoration: underline;
+  text-underline-offset: 0.23em;
 }
 
 .mobileBar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2);
   min-block-size: var(--nav-height);
+  padding-block: var(--space-2);
 }
 
 .menuToggle {
-  display: inline-flex;
-  align-items: center;
   gap: var(--space-2);
-  min-block-size: var(--control-height);
-  border: 1px solid var(--border-on-dark);
-  border-radius: var(--radius-small);
   padding: var(--space-1) var(--space-3);
-  background: transparent;
-  color: var(--nav-text);
-  font-weight: 650;
+  border: 1px solid var(--border-on-dark);
+  border-radius: var(--nav-item-radius);
+  background-color: var(--nav-hover-surface);
+}
+
+.menuToggle[aria-expanded="true"] {
+  border-color: var(--ornament-on-dark);
+  color: var(--ornament-on-dark);
 }
 
 .mobilePanel {
-  padding-block: var(--space-1) var(--space-3);
-}
-
-.mobilePanel > li {
-  border-block-start: 1px solid var(--border-on-dark);
-}
-
-.mobileDestination {
-  display: flex;
-  align-items: stretch;
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-2);
+  margin-block-end: var(--space-3);
+  border: 1px solid var(--border-on-dark);
+  border-radius: var(--nav-panel-radius);
+  background: var(--utility-bg);
 }
 
 .mobileDestination > a,
 .mobileChildren a {
-  display: flex;
-  align-items: center;
   flex: 1;
-  min-block-size: var(--control-height);
   padding: var(--space-2) var(--space-3);
-  color: var(--nav-text);
-  text-decoration: none;
+  overflow-wrap: anywhere;
 }
 
-.mobileDestination > button {
-  display: grid;
-  place-items: center;
-  flex: none;
-  min-inline-size: var(--control-height);
-  min-block-size: var(--control-height);
-  border: 0;
+.mobileDestination > button[aria-expanded="true"] {
+  background-color: var(--nav-hover-surface);
+}
+
+.mobileChildren {
+  margin: var(--space-1) 0 var(--space-2) var(--space-3);
+  padding-inline-start: var(--space-2);
   border-inline-start: 1px solid var(--border-on-dark);
-  background: transparent;
-  color: var(--nav-text);
 }
 
-.desktopGroup button svg,
-.mobileDestination button svg {
-  transition: transform var(--duration);
+.mobileChildren a {
+  display: flex;
+  border-radius: var(--nav-item-radius);
+}
+
+.mobileChildren a[aria-current="page"] {
+  color: var(--ornament-on-dark);
+  font-weight: 650;
+  text-decoration: underline;
 }
 
 .desktopGroup button[aria-expanded="true"] svg,
@@ -166,30 +267,125 @@
   transform: rotate(180deg);
 }
 
-.mobileDestination > :hover,
-.mobileChildren a:hover,
-.mobileDestination > button[aria-expanded="true"] {
-  background: var(--utility-bg);
+@media (hover: hover) {
+  .desktopItem > a:hover,
+  .desktopGroup:hover,
+  .mobileDestination:hover,
+  .mobileChildren a:hover {
+    border-color: color-mix(in srgb, var(--ornament-on-dark) 55%, transparent);
+    background-color: var(--nav-hover-surface);
+    background-image: linear-gradient(var(--nav-hover-highlight), transparent);
+    color: var(--ornament-on-dark);
+  }
+
+  .desktopItem:hover::after {
+    opacity: 1;
+    scale: 1;
+  }
+
+  .desktopPanel a:hover {
+    background-color: color-mix(in srgb, var(--action-bg) 45%, var(--page-bg));
+    box-shadow: inset 3px 0 var(--ornament);
+  }
+
+  .desktopItem > a[aria-current="page"]:hover,
+  .desktopItem[data-active] > .desktopGroup:hover,
+  .mobilePanel > li:has([aria-current="page"]) > .mobileDestination:hover {
+    background-color: var(--action-hover);
+    background-image: none;
+    color: var(--action-text);
+  }
+
+  .menuToggle:hover {
+    border-color: var(--ornament-on-dark);
+    color: var(--ornament-on-dark);
+  }
 }
 
-.mobilePanel [aria-current="page"] {
-  color: var(--ornament-on-dark);
-  font-weight: 650;
+/* Keep the visual states available even when motion is reduced. */
+@media (prefers-reduced-motion: no-preference) {
+  .desktopItem > a,
+  .desktopGroup,
+  .mobileDestination {
+    transition:
+      border-color var(--duration),
+      scale var(--duration);
+  }
+
+  .menuToggle,
+  .desktopPanel a,
+  .mobileChildren a {
+    transition:
+      background-color var(--duration),
+      border-color var(--duration),
+      color var(--duration),
+      box-shadow var(--duration),
+      scale var(--duration);
+  }
+
+  .linkLabel {
+    transition: translate var(--duration);
+  }
+
+  .desktopGroup > a,
+  .desktopGroup > button,
+  .mobileDestination > a,
+  .mobileDestination > button {
+    transition: scale var(--duration);
+  }
+
+  .desktopItem::after {
+    transition:
+      scale var(--duration),
+      opacity var(--duration);
+  }
+
+  .desktopItem > a:active,
+  .desktopGroup > :active,
+  .desktopPanel a:active,
+  .menuToggle:active,
+  .mobileDestination > :active,
+  .mobileChildren a:active {
+    scale: 0.96;
+    transition-duration: 75ms;
+  }
+
+  .desktopPanel:not([hidden]),
+  .mobilePanel:not([hidden]),
+  .mobileChildren:not([hidden]) {
+    animation: panel-entry var(--duration) ease-out both;
+  }
+
+  .desktopGroup button svg,
+  .mobileDestination button svg {
+    transition: transform var(--duration);
+  }
 }
 
-.mobileChildren {
-  padding-inline-start: var(--space-4);
-  background: var(--utility-bg);
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .desktopItem > a:hover > .linkLabel,
+  .desktopGroup > a:hover > .linkLabel,
+  .mobileDestination > a:hover > .linkLabel {
+    translate: 0 -2px;
+  }
+
+  .desktopPanel a:hover > .linkLabel,
+  .mobileChildren a:hover > .linkLabel {
+    translate: var(--space-1) 0;
+  }
+}
+
+@keyframes panel-entry {
+  from {
+    transform: translateY(-0.3rem);
+  }
 }
 
 @media (min-width: 75rem) {
   .desktop {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-5);
-    min-block-size: var(--nav-height);
+    display: block;
   }
+
   .mobile {
     display: none;
   }

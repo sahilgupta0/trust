@@ -19,7 +19,7 @@ export default function PeethPage() {
     <InstitutionalPage
       route="peeth"
       summary={institution.peeth.summary}
-      related={["history", "worship", "visit"]}
+      related={["history", "pujas", "visit"]}
     >
       <div className={photo ? styles.previewGrid : undefined}>
         <article className={styles.article}>

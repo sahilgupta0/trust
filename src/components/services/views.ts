@@ -5,8 +5,8 @@ import type { visitPages } from "@/content/visit";
 import type { worshipPages } from "@/content/worship";
 import { DonationHome } from "./donations";
 import { FrequentlyAskedQuestions } from "./faqs";
-import { PilgrimGuide, TravelGuide } from "./visit";
-import { DarshanTimings, PujaDirectory, WorshipHome } from "./worship";
+import { PilgrimGuide } from "./visit";
+import { DarshanTimings, PujaDirectory } from "./worship";
 
 type ServiceRouteKey =
   | keyof typeof worshipPages
@@ -15,12 +15,10 @@ type ServiceRouteKey =
   | "faqs";
 
 const serviceViews = {
-  worship: WorshipHome,
   timings: DarshanTimings,
   pujas: PujaDirectory,
   donations: DonationHome,
   visit: PilgrimGuide,
-  travel: TravelGuide,
   faqs: FrequentlyAskedQuestions,
 } satisfies Record<ServiceRouteKey, ComponentType>;
 

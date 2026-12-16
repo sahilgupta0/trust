@@ -4,27 +4,15 @@ import { routes } from "../../src/config/navigation";
 import { site } from "../../src/config/site";
 
 const serviceRoutes = [
-  "worship",
   "timings",
   "pujas",
-  "sevas",
   "donations",
-  "purposes",
-  "donate",
-  "receipts",
   "visit",
-  "guide",
-  "guidelines",
-  "travel",
-  "accommodation",
-  "location",
-  "contact",
-  "enquiry",
   "faqs",
 ] as const;
 const rules = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 
-test("renders and links the seventeen service pages at 320px", async ({
+test("renders and links the five service pages at 320px", async ({
   page,
   request,
 }) => {
@@ -34,10 +22,12 @@ test("renders and links the seventeen service pages at 320px", async ({
     const { href, label } = routes[key];
     await page.goto(href);
     const main = page.getByRole("main");
-    await expect(main.getByRole("heading", { level: 1 })).toHaveText(
-      key === "donate" ? "Donate Online" : label,
-    );
-    await expect(main.getByRole("heading", { level: 2 }).first()).toBeVisible();
+    await expect(main.getByRole("heading", { level: 1 })).toHaveText(label);
+    if (key !== "faqs") {
+      await expect(
+        main.getByRole("heading", { level: 2 }).first(),
+      ).toBeVisible();
+    }
     const width = await page.evaluate(async () => {
       await document.fonts.ready;
       return document.documentElement.scrollWidth;
@@ -55,114 +45,106 @@ test("renders and links the seventeen service pages at 320px", async ({
     expect(response.status(), response.url()).toBe(200);
 });
 
-test("shows unconfirmed darshan and room arrangements and routes enquiries by category", async ({
+test("publishes the regular opening hours and puja observances", async ({
   page,
 }) => {
+  const main = page.getByRole("main");
   await page.goto(routes.timings.href);
-  const main = page.getByRole("main");
   await expect(
-    main.getByText("India Standard Time (Asia/Kolkata)", { exact: false }),
+    main.getByRole("row", { name: "Temple opening hours 10:00 AM to 6:00 PM" }),
+  ).toBeVisible();
+  await main.getByRole("link", { name: routes.pujas.label }).click();
+  await expect(
+    main.getByText("Daily puja is performed for Maa Bhramari Devi."),
+  ).toBeVisible();
+  await expect(main.getByText("Tuesdays and Saturdays")).toBeVisible();
+  await expect(
+    main.getByText("Major puja and seva take place on these days."),
   ).toBeVisible();
   await expect(
-    main.getByText(
-      "Please contact the Trust for current darshan and worship timings before travelling.",
-    ),
+    main.getByText(/Prasad is distributed on the full moon/),
   ).toBeVisible();
-  await main.getByRole("link", { name: "Ask About Darshan Timings" }).click();
-  await expect(main.getByLabel("Enquiry category")).toHaveValue("darshan");
-
-  await page.goto(routes.pujas.href);
-  await main
-    .getByRole("link", { name: "Enquire About Puja", exact: true })
-    .click();
-  await expect(main.getByLabel("Enquiry category")).toHaveValue("puja");
-
-  await page.goto(routes.accommodation.href);
   await expect(
-    main.getByText(
-      "Please contact the Trust for the latest information regarding accommodation arrangements.",
-    ),
+    main.getByText("Special puja is held during Navaratri."),
   ).toBeVisible();
-  await expect(main.locator("form")).toHaveCount(0);
-  await main.getByRole("link", { name: "Enquire About Accommodation" }).click();
-  await expect(main.getByLabel("Enquiry category")).toHaveValue(
-    "accommodation",
-  );
+  await expect(
+    main.getByRole("link", { name: /Siliguri Times report/ }),
+  ).toHaveAttribute("href", /^https:\/\/siliguritimes\.com\//);
 });
 
-test("offers address-based road directions for each verified regional arrival point", async ({
+test("combines the visitor information on one page and redirects the former travel page", async ({
   page,
 }) => {
-  await page.goto(routes.travel.href);
+  await page.goto(routes.visit.href);
   const main = page.getByRole("main");
-  const sections = ["By Road", "By Train", "By Air"];
-  await expect(
-    main.getByRole("heading", { level: 2 }).allTextContents(),
-  ).resolves.toEqual([...sections, "Related information"]);
-  for (const name of [
-    "Jalpaiguri",
-    "Siliguri",
-    "New Jalpaiguri Junction",
-    "Jalpaiguri Road Station",
-    "Bagdogra Airport",
-  ]) {
-    const href = await main
-      .getByRole("link", { name: "Directions from " + name, exact: true })
-      .getAttribute("href");
-    const url = new URL(href!);
-    expect(url.searchParams.get("destination")).toBe(site.address);
-    expect(url.searchParams.get("origin")).toBeTruthy();
+  await expect(main.getByRole("heading", { level: 2 })).toHaveText([
+    "Pilgrim Guide",
+    "Temple Location",
+    "Travel by Road, Rail or Air",
+    "Visitor Guidelines",
+    "Accessibility and Facilities",
+    "Bhakt Niwas",
+    "Visiting Jalpesh Shiva Temple",
+  ]);
+  await expect(main.getByText(/Check Bhakt Niwas availability/)).toBeVisible();
+  await expect(main.locator("form, a[href^='mailto:']")).toHaveCount(0);
+  await main.getByRole("link", { name: "How to Reach" }).click();
+  await expect(page).toHaveURL(routes.visit.href + "#travel-options");
+  await page.goto(routes.visit.href + "/how-to-reach");
+  await expect(page).toHaveURL(routes.visit.href + "#travel-options");
+});
+
+test("opens the temple listing and directions in new tabs", async ({
+  page,
+  context,
+}) => {
+  await context.route("https://www.google.com/maps/**", (route) =>
+    route.fulfill({
+      contentType: "text/html",
+      body: "<title>Test maps destination</title>",
+    }),
+  );
+  await page.goto(routes.visit.href);
+  const main = page.getByRole("main");
+  await expect(main.getByText(site.mapLocation.plusCode)).toBeVisible();
+  await expect(main.getByText(/Belakoba \(BLK\)/)).toBeVisible();
+  await expect(main.getByText(/Bagdogra Airport \(IXB\)/)).toBeVisible();
+  const mapLinks = page.locator('a[href^="https://www.google.com/maps/"]');
+  const mapsCount = await mapLinks.count();
+  expect(mapsCount).toBe(9);
+  for (const link of await mapLinks.all()) {
+    await expect(link).toHaveAttribute("target", "_blank");
+    await expect(link).toHaveAttribute("rel", /noopener/);
+    const url = new URL((await link.getAttribute("href"))!);
+    expect(url.searchParams.get("api")).toBe("1");
+    if (url.pathname === "/maps/search/") {
+      expect(url.searchParams.get("query_place_id")).toBe(
+        site.mapLocation.placeId,
+      );
+      expect(url.searchParams.get("query")).toBe(site.mapLocation.name);
+    } else {
+      expect(url.pathname).toBe("/maps/dir/");
+      expect(url.searchParams.get("destination_place_id")).toBe(
+        site.mapLocation.placeId,
+      );
+      expect(url.searchParams.get("destination")).toBe(site.mapLocation.name);
+      expect(url.searchParams.get("travelmode")).toBe("driving");
+    }
   }
-  await expect(main.locator("iframe")).toHaveCount(0);
-});
-
-test("prepares an email draft after validation and does not submit or persist form data", async ({
-  page,
-}) => {
-  await page.goto(routes.enquiry.href + "?category=seva");
-  const form = page.getByRole("form", { name: "Prepare an enquiry email" });
-  const submit = form.getByRole("button", { name: "Prepare Email Draft" });
-  const outgoing: string[] = [];
-  page.on("request", (request) => {
-    if (request.method() !== "GET") outgoing.push(request.method());
-  });
-  await expect(form.getByLabel("Enquiry category")).toHaveValue("seva");
-  await submit.click();
-  await expect(form.getByLabel("Full name")).toHaveAttribute(
-    "aria-invalid",
-    "true",
-  );
-  await expect(
-    form.getByText("Your draft is ready.", { exact: false }),
-  ).toHaveCount(0);
-  await expect(page.locator(":focus")).toContainText("Check these details");
-
-  await form.getByLabel("Full name").fill("Test Visitor");
-  await form.getByLabel("Email", { exact: true }).fill("visitor@example.com");
-  await form.getByLabel("Subject").fill("Question about seva");
-  await form.getByLabel("Message").fill("Can I enquire about seva?");
-  await form.getByRole("checkbox").check();
-  await submit.click();
-  await expect(form.getByRole("status")).toContainText(
-    "Open your email app to review and send it.",
-  );
-  await expect(page.locator(":focus")).toContainText("Open Draft in Email App");
-  const href = await form
-    .getByRole("link", { name: "Open Draft in Email App" })
-    .getAttribute("href");
-  const url = new URL(href!);
-  expect(url.protocol + url.pathname).toBe(site.emailHref);
-  expect(url.searchParams.get("subject")).toBe("[Seva] Question about seva");
-  expect(url.searchParams.get("body")).toContain("Email: visitor@example.com");
-  expect(outgoing).toEqual([]);
-  expect(
-    await page.evaluate(() => [localStorage.length, sessionStorage.length]),
-  ).toEqual([0, 0]);
-  await expect(page).toHaveURL(routes.enquiry.href + "?category=seva");
-  await form.getByLabel("Subject").fill("Revised question");
-  await expect(
-    form.getByRole("link", { name: "Open Draft in Email App" }),
-  ).toHaveCount(0);
+  for (const name of [
+    /Temple on Google Maps/,
+    "Directions from Belakoba Station",
+  ]) {
+    const link = main.getByRole("link", { name });
+    const destination = await link.getAttribute("href");
+    const [popup] = await Promise.all([
+      page.waitForEvent("popup"),
+      link.click(),
+    ]);
+    await expect(popup).toHaveURL(destination!);
+    await expect(page).toHaveURL(routes.visit.href);
+    await popup.close();
+  }
 });
 
 test("offers a direct email link when JavaScript is disabled", async ({
@@ -175,58 +157,76 @@ test("offers a direct email link when JavaScript is disabled", async ({
   });
   try {
     const page = await context.newPage();
-    await page.goto(routes.enquiry.href);
+    await page.goto(routes.visit.href);
     const main = page.getByRole("main");
-    await expect(main.getByRole("link", { name: site.email })).toHaveAttribute(
-      "href",
-      site.emailHref,
-    );
+    await expect(
+      page.getByRole("contentinfo").getByRole("link", { name: site.email }),
+    ).toHaveAttribute("href", site.emailHref);
     await expect(main.locator("form")).toHaveCount(0);
   } finally {
     await context.close();
   }
 });
 
-test("opens and closes FAQ answers with the keyboard", async ({ page }) => {
+test("shows a single list of 16 FAQ questions and expands answers with the keyboard or mouse", async ({
+  page,
+}) => {
   await page.goto(routes.faqs.href);
   const main = page.getByRole("main");
-  await main
-    .getByRole("navigation", { name: "Browse by Topic" })
-    .getByRole("link", { name: "Darshan" })
-    .click();
-  await expect(page).toHaveURL(routes.faqs.href + "#faq-darshan");
-  const question = main
-    .locator("summary")
-    .getByText("How can I confirm darshan timings?");
-  await question.locator("..").press("Enter");
+  const questions = main.locator("details > summary");
+  await expect(questions).toHaveCount(16);
+  await expect(main.getByText("Browse by Topic")).toHaveCount(0);
+  await expect(main.getByRole("heading", { level: 2 })).toHaveCount(0);
+  await expect(main.locator("details[open]")).toHaveCount(0);
+
+  const hoursQuestion = questions.filter({
+    hasText: "What are the temple opening hours?",
+  });
+  const hoursAnswer = main.getByText(
+    "The temple is open daily from 10:00 AM to 6:00 PM IST.",
+  );
+  await hoursQuestion.press("Enter");
+  await expect(hoursAnswer).toBeVisible();
+  await expect(hoursQuestion).toBeFocused();
+  await hoursQuestion.press("Space");
+  await expect(hoursAnswer).toBeHidden();
+
+  await questions.filter({ hasText: "When is prasad distributed?" }).click();
   await expect(
-    main
-      .getByRole("region", { name: "Darshan" })
-      .getByRole("link", { name: routes.timings.label }),
+    main.getByText("Prasad is distributed on the full moon", { exact: false }),
   ).toBeVisible();
-  await question.locator("..").press("Space");
-  await expect(
-    main
-      .getByRole("region", { name: "Darshan" })
-      .getByRole("link", { name: routes.timings.label }),
-  ).toHaveCount(0);
+
+  for (const [question, answer] of [
+    [
+      "How can I arrange a particular puja or take part in seva?",
+      "the date of your visit",
+    ],
+    [
+      "Can I visit Jalpesh Shiva Temple on the same trip?",
+      "West Bengal Tourism",
+    ],
+    [
+      "When was the Trust established, and how is it registered?",
+      site.registrationNumber,
+    ],
+  ]) {
+    await questions.getByText(question, { exact: true }).click();
+    await expect(main.getByText(answer, { exact: false })).toBeVisible();
+  }
 });
 
-test("passes accessible mobile checks on representative service pages and enquiry errors", async ({
+test("passes accessible mobile checks on the service pages", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   for (const { href } of [
     routes.visit,
     routes.timings,
-    routes.travel,
-    routes.donate,
-    routes.enquiry,
+    routes.pujas,
+    routes.donations,
     routes.faqs,
   ]) {
     await page.goto(href);
-    if (href === routes.enquiry.href)
-      await page.getByRole("button", { name: "Prepare Email Draft" }).click();
     const audit = await new AxeBuilder({ page }).withTags(rules).analyze();
     expect(audit.violations, href).toEqual([]);
   }

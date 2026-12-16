@@ -5,7 +5,6 @@ import { assets } from "@/config/assets";
 import { features } from "@/config/features";
 import {
   footerNavigation,
-  footerPolicies,
   institutionalRoutes,
   primaryNavigation,
   publicationRoutes,
@@ -17,7 +16,9 @@ import { findPage, pageEntries } from "@/content/pages";
 
 describe("public website configuration", () => {
   it("gives all configured destinations unique paths and an initial page", () => {
-    const destinations = Object.values(routes);
+    const destinations = Object.entries(routes)
+      .filter(([key]) => key !== "worship")
+      .map(([, route]) => route);
     expect(new Set(destinations.map(({ href }) => href)).size).toBe(
       destinations.length,
     );
@@ -34,17 +35,20 @@ describe("public website configuration", () => {
       ),
     ]);
     for (const { href, label } of destinations) {
-      if (dedicated.has(href)) continue;
+      if (dedicated.has(href) || href === routes.worship.href) continue;
       expect(findPage(href.slice(1).split("/"))?.label).toBe(label);
     }
     expect(findPage(["history", "archive"])).toBeUndefined();
   });
 
-  it("exposes nine navigation groups and shares the canonical history route", () => {
-    expect(primaryNavigation).toHaveLength(9);
+  it("exposes eight navigation groups with direct History and Photos links", () => {
+    expect(primaryNavigation).toHaveLength(8);
     const about = primaryNavigation.find(({ route }) => route === "about");
-    expect(about?.children).toContain("history");
+    expect(about?.children).toEqual(["peeth", "trust", "trustees"]);
     expect(routes.history.href).toBe("/history");
+    expect(primaryNavigation.find(({ route }) => route === "gallery")).toEqual({
+      route: "gallery",
+    });
 
     const allLinks = [
       ...primaryNavigation.flatMap(({ route, children }) => [
@@ -52,18 +56,23 @@ describe("public website configuration", () => {
         ...(children ?? []),
       ]),
       ...footerNavigation.flatMap(({ routes }) => [...routes]),
-      ...footerPolicies,
       ...utilityNavigation,
     ];
 
-    expect(new Set(allLinks)).toEqual(new Set(Object.keys(routes)));
+    const unlistedRoutes = Object.keys(routes).filter(
+      (key) => !allLinks.some((route) => route === key),
+    );
+    expect(unlistedRoutes).toEqual(["media", "events"]);
   });
 
-  it("derives email and directions from the registered details", () => {
+  it("uses the official email and the temple’s Maps listing", () => {
     expect(site.emailHref).toBe(`mailto:${site.email}`);
     const directions = new URL(site.mapSearchUrl);
     expect(directions.protocol).toBe("https:");
-    expect(directions.searchParams.get("query")).toBe(site.address);
+    expect(directions.searchParams.get("query")).toBe(site.mapLocation.name);
+    expect(directions.searchParams.get("query_place_id")).toBe(
+      site.mapLocation.placeId,
+    );
   });
 
   it("keeps integrations disabled at the foundation stage", () => {

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { routes, type RouteKey } from "@/config/navigation";
+import styles from "./navigation.module.css";
 
 type NavigationLinkProps = {
   route: RouteKey;
@@ -23,7 +24,7 @@ export function NavigationLink({
       aria-label={compactLabel ? label : undefined}
       aria-current={href === pathname ? "page" : undefined}
     >
-      {compactLabel ?? label}
+      <span className={styles.linkLabel}>{compactLabel ?? label}</span>
     </Link>
   );
 }

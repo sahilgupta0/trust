@@ -44,7 +44,7 @@ export function SiteFooter() {
         ))}
         <div className={styles.group}>
           <h2>Contact the Trust</h2>
-          <ContactDetails office />
+          <ContactDetails />
           <LocationMap />
           {socialLinks.length > 0 && (
             <ul aria-label="Official social media">

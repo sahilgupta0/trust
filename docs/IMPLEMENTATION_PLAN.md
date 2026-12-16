@@ -2,14 +2,15 @@
 
 Implement only the phase the Trust has authorized. Each phase ends with a verification report and an explicit approval boundary before the next phase.
 
-| Phase                                   | Deliverables                                                                                                                                                    | Exit criteria                                                                                                                                                     | Status                        |
-| --------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- |
-| 1. Foundation and design system         | Assess assets and reference. Document architecture and roadmap. Scaffold App Router, theme, shared layout, media registry, navigation, footer and basic routes. | Production build and focused checks pass. Desktop and mobile navigation, links and fallback visuals work. Record gaps for approval.                               | Complete                      |
-| 2. Homepage and institutional content   | Build the specified homepage sections in order with published records and approved imagery. Deliver editorial history, Peeth, Trust and trustee pages.          | Historical claims are attributed, registration details are consistent and the site uses authentic approved imagery wherever photographs are shown.                | Complete with content pending |
-| 3. Devotee and pilgrim services         | Implement timings, pujas, sevas, donation information, receipts guidance, travel, guidelines, accommodation, location, contact, enquiry and FAQs.               | Approved operational data is clearly presented. Missing details get contact guidance. The online donation and enquiry states reflect actual service availability. | Complete with content pending |
-| 4. Events, media and public information | Add event and news listings with details, gallery, audio and downloads, archives, volunteer information, draft policies and custom pages.                       | Publish only verified material, provide accessible media controls and keep drafts and unavailable archives transparent.                                           | Complete with content pending |
-| 5. Administration and transactions      | Add CMS, authentication and role checks, PostgreSQL and Prisma, secure enquiries, volunteer workflows, media storage, sandbox payments and verified receipts.   | Migrations are repeatable, audit and permissions tests pass, webhook replay is idempotent, and real integrations remain gated by approval.                        | Awaiting authorization        |
-| 6. Launch readiness                     | Complete SEO and localization, audit WCAG 2.2 AA and performance, harden security, run full tests and prepare hosting, monitoring and backup documentation.     | Validate domain and indexing, test release workflows, and obtain approval for infrastructure, budget and publication.                                             | Awaiting authorization        |
+| Phase                                       | Deliverables                                                                                                                                                    | Exit criteria                                                                                                                                                     | Status                        |
+| ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- |
+| 1. Foundation and design system             | Assess assets and reference. Document architecture and roadmap. Scaffold App Router, theme, shared layout, media registry, navigation, footer and basic routes. | Production build and focused checks pass. Desktop and mobile navigation, links and fallback visuals work. Record gaps for approval.                               | Complete                      |
+| 2. Homepage and institutional content       | Build the specified homepage sections in order with published records and approved imagery. Deliver editorial history, Peeth, Trust and trustee pages.          | Historical claims are attributed, registration details are consistent and the site uses authentic approved imagery wherever photographs are shown.                | Complete with content pending |
+| 3. Devotee and pilgrim services             | Implement timings, pujas, sevas, donation information, receipts guidance, travel, guidelines, accommodation, location, contact, enquiry and FAQs.               | Approved operational data is clearly presented. Missing details get contact guidance. The online donation and enquiry states reflect actual service availability. | Complete with content pending |
+| 4. Events, media and public information     | Add event and news listings with details, gallery, audio and downloads, archives, volunteer information, draft policies and custom pages.                       | Publish only verified material, provide accessible media controls and keep drafts and unavailable archives transparent.                                           | Complete with content pending |
+| Visitor information and navigation revision | Publish the supplied worship schedule, consolidate visitor and donation information, and retire the specified pages and menu entries.                           | Check retained and retired routes, published schedule, directions, mobile navigation and accessibility against the production build.                              | Complete with content pending |
+| 5. Administration and transactions          | Add CMS, authentication and role checks, PostgreSQL and Prisma, secure enquiries, volunteer workflows, media storage, sandbox payments and verified receipts.   | Migrations are repeatable, audit and permissions tests pass, webhook replay is idempotent, and real integrations remain gated by approval.                        | Awaiting authorization        |
+| 6. Launch readiness                         | Complete SEO and localization, audit WCAG 2.2 AA and performance, harden security, run full tests and prepare hosting, monitoring and backup documentation.     | Validate domain and indexing, test release workflows, and obtain approval for infrastructure, budget and publication.                                             | Awaiting authorization        |
 
 ## Phase 1 work sequence
 
@@ -96,3 +97,57 @@ The volunteer page provides information and a browser-only email draft. The priv
 **Publication and dependencies.** The event, news, gallery, audio, download and archive collections await approved material. Volunteer roles and policy decisions await Trust confirmation. The site uses local files and browser-drafted email. It has no public form submission endpoint. See the [approval register](CONTENT_REQUIREMENTS.md) and [asset guidelines](ASSET_GUIDELINES.md).
 
 **Next phase.** Phase 5 awaits explicit authorization for backend and admin work.
+
+## Visitor information and navigation revision
+
+The approved revision covers the public website delivered in phases 1–4. The regular temple hours and worship observances appear on the relevant visitor pages. Plan Your Visit contains the pilgrim guide, guidelines and Bhakt Niwas. How to Reach contains the temple location, road, rail and air directions and the sourced Jalpesh itinerary. Donations is one informational page. The footer provides the official email and address.
+
+The History route remains in the primary navigation. The dedicated Sevas page, donation subpages, superseded visit pages, Contact Us, Enquiries, News, Audio & Downloads and the More section were retired. Events & Festivals and Photo Gallery remain available. The homepage shows media previews when published content is available.
+
+**Verification.** Lint, strict TypeScript, formatting and the production build passed. Vitest passed 12 unit tests, and Playwright passed 28 Chrome tests. Browser coverage includes all 16 configured routes, 404 responses for retired pages, desktop and mobile menus, keyboard focus, the two visitor pages, worship timings, official footer contact, 320px layouts and automated accessibility checks. The How to Reach page at desktop width and Plan Your Visit at 320px were visually reviewed in the refreshed localhost preview.
+
+**Content pending.** Exact festival and prasad timings, the verified temple pin, facilities and Bhakt Niwas details are tracked in the [content requirements register](CONTENT_REQUIREMENTS.md). Payments and booking remain disabled.
+
+### Photos menu follow-up
+
+**Status.** Complete. Photos opens the existing gallery directly from the desktop and mobile main menus. The Events & Media group and its Events & Festivals entry were removed from those menus.
+
+**Verification.** Lint, strict TypeScript, formatting, the production build, 12 unit tests and 29 Chrome browser tests passed. Browser coverage includes keyboard access to Photos at desktop and 320px widths.
+
+### Primary menu styling follow-up
+
+**Status.** Complete. The desktop and mobile menus use rounded controls, a gold current-page and section highlight, hover feedback, and short press and disclosure animations. Reduced-motion mode shows the same states with instant changes.
+
+**Verification.** Lint, strict TypeScript, formatting, the production build, 12 unit tests and 30 Chrome browser tests passed. Checks covered hover, press, selection, reduced motion, keyboard focus, and the expanded mobile menu. The refreshed localhost preview was visually reviewed at 1440px and 320px.
+
+### One-page visit guide follow-up
+
+**Status.** Complete. Plan Your Visit is a direct main-menu link for the pilgrim guide, temple location, road, rail and air travel, visitor guidelines, accessibility and Bhakt Niwas. The former How to Reach URL redirects to the travel section of the same page.
+
+The map and driving directions use the public Bodaganj temple listing in Google Maps. The links open in a new tab. The page also shows the temple’s Plus Code. Regional road, rail and airport information is documented in the [content sources](CONTENT_SOURCES.md).
+
+**Verification.** Lint, strict TypeScript, formatting, the production build, 12 unit tests and 30 browser tests passed. Checks covered the old URL redirect, desktop and mobile navigation, 320px layouts, accessibility and new-tab behavior. In the refreshed localhost preview, Chrome opened both the live Google Maps temple listing and the Belakoba driving directions in new tabs.
+
+### Navigation hover follow-up
+
+**Status.** Complete. Pointer hover adds a gold outline, an expanding underline and a slight lift to primary menu labels. Submenu links highlight and slide their labels. Reduced motion keeps the highlight and removes the movement.
+
+**Verification.** Lint, strict TypeScript, formatting, the production build, 12 unit tests and 30 browser tests passed. Chrome verified the top-level and submenu hover states on localhost, including the reduced-motion browser check.
+
+### FAQ simplification follow-up
+
+**Status.** Complete. The FAQ page shows one list of 13 questions. Each question expands to show its answer. The topic browser and topic headings were removed.
+
+**Verification.** Lint, strict TypeScript, formatting, the production build, 12 unit tests and 30 browser tests passed. Browser checks confirmed the question count, collapsed initial state, mouse and keyboard interaction, and accessibility. The refreshed localhost page was visually reviewed at 1440px and 320px.
+
+### Additional FAQ questions
+
+**Status.** Complete. The FAQ now has 16 questions. Three new entries cover arranging puja or taking part in seva, visiting Jalpesh Shiva Temple on the same trip, and when the Trust was established and how it is registered.
+
+**Verification.** Lint, strict TypeScript, formatting, the production build, 12 unit tests and 30 browser tests passed. The browser suite opened and checked each new answer. The updated FAQ was verified on localhost at 320px.
+
+### Darshan menu follow-up
+
+**Status.** Complete. The Darshan, Puja & Seva menu opens as a single disclosure on desktop and mobile. Darshan Timings and Pujas remain available through the dropdown. The former landing page was removed.
+
+**Verification.** Lint, strict TypeScript, formatting, the production build, 12 unit tests and 30 browser tests passed. Checks covered dropdown interaction, keyboard and Escape behavior, mobile layouts and the retired landing page.

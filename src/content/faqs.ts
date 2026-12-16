@@ -1,115 +1,88 @@
 import { site } from "@/config/site";
-import type { RouteKey } from "@/config/navigation";
 import { donationInformation } from "./donations";
 import { trisrotaTradition } from "./history";
-import { visitorInformation } from "./visit";
-import { templeHoursSummary, weeklyPujaSummary } from "./worship";
+import { bodaganjVisit, visitorInformation } from "./visit";
+import {
+  lunarPrasadSummary,
+  navaratriPujaSummary,
+  pujaParticipationAdvice,
+  templeHoursSummary,
+  weeklyPujaSummary,
+  worshipTimingAdvisory,
+} from "./worship";
 
 type FAQ = {
   question: string;
   answer: string;
-  route: RouteKey;
-  linkLabel?: string;
 };
-type FAQGroup = { id: string; heading: string; entries: readonly FAQ[] };
 
-export const faqSummary =
-  "Answers to common questions about worship, travel, accommodation and temple etiquette.";
-
-export const faqGroups: readonly FAQGroup[] = [
+export const faqs: readonly FAQ[] = [
   {
-    id: "general",
-    heading: "General Information",
-    entries: [
-      {
-        question: `Where is ${site.displayName} located?`,
-        answer: `The Peeth is in ${site.locality}. The travel page lists the registered address near the temple.`,
-        route: "travel",
-      },
-    ],
+    question: "What are the temple opening hours?",
+    answer: templeHoursSummary,
   },
   {
-    id: "history",
-    heading: "Temple History",
-    entries: [
-      {
-        question: "What is the spiritual significance of the Peeth?",
-        answer:
-          trisrotaTradition +
-          " Devotees at Bodaganj worship Maa Bhramari Devi.",
-        route: "history",
-      },
-    ],
+    question: "Where is Maa Bhramari Devi Temple?",
+    answer: `The temple is in ${site.locality}. Search for ${site.mapLocation.plusCode} in Google Maps or use the temple map on Plan Your Visit.`,
   },
   {
-    id: "darshan",
-    heading: "Darshan",
-    entries: [
-      {
-        question: "What are the temple opening hours?",
-        answer: templeHoursSummary,
-        route: "timings",
-      },
-    ],
+    question: "How do I get to the temple?",
+    answer:
+      "Take a taxi or private car from Jalpaiguri or Siliguri. If you are coming by train, arrange onward road transport from New Jalpaiguri Junction, Jalpaiguri Road or Belakoba, depending on where your train stops. If you fly into Bagdogra Airport, arrange a car or ask at the prepaid taxi counter about a trip to Bodaganj.",
   },
   {
-    id: "worship",
-    heading: "Puja and Seva",
-    entries: [
-      {
-        question: "When do puja and seva take place?",
-        answer: weeklyPujaSummary,
-        route: "pujas",
-      },
-    ],
+    question: "When do puja and seva take place?",
+    answer: weeklyPujaSummary,
   },
   {
-    id: "donations",
-    heading: "Donations",
-    entries: [
-      {
-        question: "How can I donate to the Trust?",
-        answer:
-          donationInformation.onlineUnavailable +
-          " " +
-          donationInformation.paymentUnavailable,
-        route: "donations",
-      },
-    ],
+    question: "How can I arrange a particular puja or take part in seva?",
+    answer: pujaParticipationAdvice,
   },
   {
-    id: "travel",
-    heading: "Travel",
-    entries: [
-      {
-        question: "How can I reach Bodaganj?",
-        answer:
-          "Use the travel page to plan a road journey from Jalpaiguri, Siliguri, a regional railway station or Bagdogra Airport. Confirm the final approach with the Trust.",
-        route: "travel",
-      },
-    ],
+    question: "When is prasad distributed?",
+    answer: `${lunarPrasadSummary} Ask the Trust about the distribution time before you travel.`,
   },
   {
-    id: "accommodation",
-    heading: "Accommodation",
-    entries: [
-      {
-        question: "Is accommodation available?",
-        answer: visitorInformation.accommodationAdvice,
-        route: "visit",
-      },
-    ],
+    question: "Is there a special puja during Navaratri?",
+    answer: `${navaratriPujaSummary} ${worshipTimingAdvisory}`,
   },
   {
-    id: "guidelines",
-    heading: "Temple Guidelines",
-    entries: [
-      {
-        question: "What should I check before visiting?",
-        answer:
-          "Ask the Trust about current worship and visitor arrangements. Follow posted instructions on footwear, photography and queues when you arrive.",
-        route: "visit",
-      },
-    ],
+    question: "What should I wear, and where do I leave my footwear?",
+    answer:
+      "Wear modest clothing and follow the posted instructions on where to remove and leave your footwear before entering the shrine.",
+  },
+  {
+    question: "Can I bring offerings or take photographs?",
+    answer:
+      "Ask at the temple before bringing offerings or taking photographs of the shrine, worship or other visitors.",
+  },
+  {
+    question: "Is step-free access available?",
+    answer: visitorInformation.facilitiesAdvice,
+  },
+  {
+    question: "Can I stay overnight at Bhakt Niwas?",
+    answer: visitorInformation.accommodationAdvice,
+  },
+  {
+    question: "Can I visit Jalpesh Shiva Temple on the same trip?",
+    answer: `${bodaganjVisit.nearbyPilgrimage} The itinerary is linked on Plan Your Visit.`,
+  },
+  {
+    question: "What is the spiritual significance of the Peeth?",
+    answer: `${trisrotaTradition} Devotees at Bodaganj worship Maa Bhramari Devi.`,
+  },
+  {
+    question: "How can I donate to the Trust?",
+    answer: `${donationInformation.onlineUnavailable} ${donationInformation.paymentUnavailable}`,
+  },
+  {
+    question: "When was the Trust established, and how is it registered?",
+    answer: `The ${site.name} was established in ${site.established}. Its registration number is ${site.registrationNumber}.`,
+  },
+  {
+    question: "How can I contact the Trust?",
+    answer:
+      "Use the official email link in the site footer for questions about visiting, worship or the Trust.",
   },
 ];

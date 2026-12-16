@@ -43,20 +43,28 @@ function MobileGroup({
   return (
     <li onKeyDown={handleKeyDown}>
       <div className={styles.mobileDestination}>
-        <NavigationLink
-          route={group.route}
-          pathname={pathname}
-          onNavigate={onNavigate}
-        />
+        {!group.disclosureOnly && (
+          <NavigationLink
+            route={group.route}
+            pathname={pathname}
+            onNavigate={onNavigate}
+          />
+        )}
         {group.children && (
           <button
             type="button"
+            className={group.disclosureOnly ? styles.fullToggle : undefined}
             ref={toggle}
             onClick={onToggle}
             aria-label={`${routes[group.route].label} submenu`}
             aria-expanded={expanded}
             aria-controls={panelId}
           >
+            {group.disclosureOnly && (
+              <span className={styles.linkLabel}>
+                {routes[group.route].label}
+              </span>
+            )}
             <ChevronDown size={18} aria-hidden="true" />
           </button>
         )}

@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 import { institutionalRoutes, routes } from "../../src/config/navigation";
 import { site } from "../../src/config/site";
 
-test("presents homepage sections in order and offers six valid visitor shortcuts", async ({
+test("presents the essential homepage sections and checks their public links", async ({
   page,
   request,
 }) => {
@@ -13,26 +13,11 @@ test("presents homepage sections in order and offers six valid visitor shortcuts
     "Welcome to the Peeth",
     "Darshan and Daily Worship",
     routes.trust.label,
-    "Festivals and Upcoming Events",
-    "Puja and Seva",
     "Contribute to the Service of Maa Bhramari Devi",
-    routes.news.label,
-    routes.gallery.label,
-    "Seek the Blessings of Maa",
-    "Location and Contact",
   ]);
-
-  const shortcuts = main.getByRole("navigation", {
-    name: "Essential visit information",
-  });
-  await expect(shortcuts.getByRole("link")).toHaveText([
-    routes.timings.label,
-    "Puja & Seva",
-    "Donate",
-    routes.visit.label,
-    "Upcoming Events",
-    routes.contact.label,
-  ]);
+  await expect(
+    main.getByRole("link", { name: routes.visit.label }),
+  ).toHaveCount(1);
   const paths = await main
     .locator("a[href^='/']")
     .evaluateAll((links) =>
@@ -43,7 +28,7 @@ test("presents homepage sections in order and offers six valid visitor shortcuts
     expect(response.status(), response.url()).toBe(200);
 });
 
-test("offers clear fallbacks while images, schedules and published updates are unavailable", async ({
+test("shows the current worship schedule and hides empty media previews", async ({
   page,
 }) => {
   await page.goto("/");
@@ -57,26 +42,17 @@ test("offers clear fallbacks while images, schedules and published updates are u
   await expect(
     main.getByRole("button", { name: "Next photograph" }),
   ).toHaveCount(0);
+  await expect(main.getByText("10:00 AM to 6:00 PM IST")).toBeVisible();
+  await expect(main.getByText(/Tuesdays and Saturdays/)).toBeVisible();
   await expect(
-    main.getByText(
-      "Please contact the Trust for current darshan and worship timings",
-    ),
-  ).toBeVisible();
+    main.getByRole("link", { name: "Puja and seva schedule" }),
+  ).toHaveAttribute("href", routes.pujas.href);
   await expect(
-    main.getByText("There are currently no published events."),
-  ).toBeVisible();
+    main.getByRole("heading", { name: "Festivals and Upcoming Events" }),
+  ).toHaveCount(0);
   await expect(
-    main.getByText("There are currently no published announcements."),
-  ).toBeVisible();
-  await expect(
-    main.getByText("There are currently no published photographs."),
-  ).toBeVisible();
-  await expect(
-    main.getByRole("link", { name: "Email the Trust" }),
-  ).toHaveAttribute("href", site.emailHref);
-  await expect(
-    main.getByRole("link", { name: "Search address on map" }),
-  ).toHaveAttribute("href", site.mapSearchUrl);
+    main.getByRole("heading", { name: routes.gallery.label }),
+  ).toHaveCount(0);
   await expect(main.locator("form, iframe")).toHaveCount(0);
 });
 

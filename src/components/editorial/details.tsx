@@ -138,4 +138,3 @@ export function EventDetail({ item, now }: { item: TempleEvent; now: Date }) {
     </ArticleDetail>
   );
 }
-

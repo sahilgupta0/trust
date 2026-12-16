@@ -38,4 +38,3 @@ export function Contributions() {
     </Section>
   );
 }
-

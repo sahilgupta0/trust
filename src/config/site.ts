@@ -5,13 +5,16 @@ const visitorContact: {
   phone?: { display: string; dial: string };
   officeHours?: string;
 } = {};
-const mapLocation: {
-  pin?: { latitude: number; longitude: number };
-  landmarks?: readonly string[];
-} = {};
-const destination = mapLocation.pin
-  ? `${mapLocation.pin.latitude},${mapLocation.pin.longitude}`
-  : address;
+const mapLocation = {
+  name: "Shree Trishrota Maa Bhramoree Debir Shaktipeeth Temple, Bodaganj",
+  placeId: "ChIJSxu1Ajpu5DkRoDm3PAyZsA8",
+  plusCode: "MJ3C+X48, Bodaganj",
+} as const;
+const mapSearch = new URLSearchParams({
+  api: "1",
+  query: mapLocation.name,
+  query_place_id: mapLocation.placeId,
+});
 
 export const site = {
   name: "Trishota Bhramari Devi Shakti Peeth Trust",
@@ -28,13 +31,14 @@ export const site = {
   locale: "en-IN",
   timezone: "Asia/Kolkata",
   mapLocation,
-  mapSearchUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(destination)}`,
+  mapSearchUrl: `https://www.google.com/maps/search/?${mapSearch}`,
 } as const;
 
 export function getDirectionsUrl(origin?: string): string {
   const query = new URLSearchParams({
     api: "1",
-    destination,
+    destination: mapLocation.name,
+    destination_place_id: mapLocation.placeId,
     travelmode: "driving",
   });
   if (origin) query.set("origin", origin);

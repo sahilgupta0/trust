@@ -56,7 +56,9 @@ export default async function SectionPage({ params }: SectionPageProps) {
   return (
     <>
       <PageBanner
-        ancestors={parent && [parent.route]}
+        ancestors={
+          parent && !parent.disclosureOnly ? [parent.route] : undefined
+        }
         current={content.title ?? label}
         summary={content.summary}
       />

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Notice } from "@/content/home";
 import { getHomeUpdates } from "@/content/home-updates";
-import type { Announcement, TempleEvent } from "@/content/media";
+import type { TempleEvent } from "@/content/media";
 import { templeDate } from "@/content/publication";
 
 const now = new Date("2026-12-04T18:30:00Z");
@@ -12,21 +12,17 @@ const notice: Notice = {
   priority: "standard",
   status: "published",
 };
-const announcement: Announcement = {
+const event: TempleEvent = {
   slug: "published",
-  title: "Test announcement",
+  title: "Test event",
   summary: "Test content",
   status: "published",
   publishedOn: "2026-12-04",
-  category: "trust-news",
   body: [],
-};
-const event: TempleEvent = {
-  ...announcement,
   state: "scheduled",
   startsOn: "2026-12-06",
 };
-const emptyFeeds = { notices: [], announcements: [], events: [] };
+const emptyFeeds = { notices: [], events: [] };
 
 describe("homepage publication", () => {
   it("changes calendar date at midnight in Bodaganj", () => {
@@ -80,22 +76,5 @@ describe("homepage publication", () => {
         ({ slug }) => slug,
       ),
     ).toEqual(["underway", "tomorrow", "later"]);
-  });
-
-  it("returns the three latest announcements that are public on the current date", () => {
-    const announcements: Announcement[] = [
-      announcement,
-      { ...announcement, slug: "oldest", publishedOn: "2026-12-01" },
-      { ...announcement, slug: "older", publishedOn: "2026-12-02" },
-      { ...announcement, slug: "today", publishedOn: "2026-12-05" },
-      { ...announcement, slug: "draft", status: "draft" },
-      { ...announcement, slug: "future", publishedOn: "2026-12-06" },
-    ];
-
-    expect(
-      getHomeUpdates(now, { ...emptyFeeds, announcements }).announcements.map(
-        ({ slug }) => slug,
-      ),
-    ).toEqual(["today", "published", "older"]);
   });
 });
