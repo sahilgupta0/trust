@@ -5,15 +5,12 @@ import { TrustRegistration } from "@/components/layout/contact-details";
 import { SectionHeading } from "@/components/layout/page-layout";
 import { TempleImage } from "@/components/media/temple-image";
 import { approvedImage, assets } from "@/config/assets";
-import { routes } from "@/config/navigation";
+import { metadataForRoute } from "@/config/seo";
 import { site } from "@/config/site";
 import { institution, trustProfile } from "@/content/institution";
 import styles from "@/components/institution/institution.module.css";
 
-export const metadata: Metadata = {
-  title: routes.trust.label,
-  description: institution.trust.summary,
-};
+export const metadata: Metadata = metadataForRoute("trust");
 
 export default function TrustPage() {
   const logo = approvedImage(assets.logo);

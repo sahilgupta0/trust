@@ -18,10 +18,21 @@ const mapSearch = new URLSearchParams({
 
 export const site = {
   name: "Trishota Bhramari Devi Shakti Peeth Trust",
+  shortName: "Bhramari Devi Trust",
   displayName: "Bhramari Devi Shakti Peeth",
+  url: "https://bhramaridevishaktipeeth.com",
   established: 2026,
   registrationNumber: "IV-0402-00096/2026",
   address,
+  postalAddress: {
+    streetAddress:
+      "Village – Baropatia Notunbos, Near Bhramari Devi Temple, Bodaganj",
+    addressLocality: "Bodaganj",
+    addressDistrict: "Jalpaiguri",
+    addressRegion: "West Bengal",
+    postalCode: "735121",
+    addressCountry: "IN",
+  },
   locality: "Bodaganj, Jalpaiguri, West Bengal",
   email,
   emailHref: `mailto:${email}`,

@@ -7,8 +7,10 @@ import "@/styles/typography.css";
 import "@/styles/globals.css";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
+import { JsonLd } from "@/components/seo/json-ld";
 import { defaultMetadata } from "@/config/seo";
 import { site } from "@/config/site";
+import { globalGraphSchema } from "@/lib/schema";
 
 export const metadata = defaultMetadata;
 
@@ -18,6 +20,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html lang={site.locale}>
       <body>
+        <JsonLd data={globalGraphSchema()} />
         <a href="#main-content" className="skip-link">
           Skip to content
         </a>

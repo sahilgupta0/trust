@@ -97,7 +97,7 @@ export const assets = {
   },
   bhramariDeviShrine: {
     src: "/images/gallery/darshan/bhramari-devi-shrine.webp",
-    alt: "Blue-faced deity in red attire with garlands and offerings inside the tiled shrine",
+    alt: "Maa Bhramari Devi idol in red attire with garlands and offerings inside the Trishota Shakti Peeth shrine in Bodaganj, Jalpaiguri",
     caption: "Maa Bhramari Devi shrine at Bodaganj",
     category: "gallery",
     copyright: "Bhaskar Basak",
@@ -111,7 +111,7 @@ export const assets = {
   },
   templeRoofAndBanyan: {
     src: "/images/gallery/temple/temple-roof-and-banyan.webp",
-    alt: "Red temple roof framed by the trunks and canopy of a banyan tree",
+    alt: "Red temple roof of Maa Bhramari Devi Shakti Peeth framed by banyan tree trunks and canopy in Bodaganj, Jalpaiguri",
     caption: "Temple roof beneath the banyan at Bodaganj",
     category: "gallery",
     copyright: "Bhaskar Basak",
@@ -125,7 +125,7 @@ export const assets = {
   },
   bodaganjEntranceSign: {
     src: "/images/gallery/temple/bodaganj-entrance-sign.webp",
-    alt: "Bodaganj temple entrance sign in Bengali, Hindi and English",
+    alt: "Trishota Bhramari Devi Shakti Peeth temple entrance sign in Bengali, Hindi and English at Bodaganj, Jalpaiguri",
     caption: "Entrance sign for the Trisrota Shakti Peeth at Bodaganj",
     category: "gallery",
     copyright: "Bhaskar Basak",
@@ -139,7 +139,7 @@ export const assets = {
   },
   bodaganjBanyan: {
     src: "/images/gallery/temple/joined-banyan-tree.webp",
-    alt: "Joined banyan trunks with exposed roots and cloth wrapped around their base",
+    alt: "Sacred joined banyan tree trunks with exposed roots on the Maa Bhramari Devi Temple grounds in Bodaganj, Jalpaiguri",
     caption: "Joined banyan tree on the temple grounds (2025)",
     category: "gallery",
     copyright: "SayandeepDutta",
@@ -154,7 +154,7 @@ export const assets = {
   },
   garlandedFigures: {
     src: "/images/gallery/temple/garlanded-figures.webp",
-    alt: "Garlanded sculpted figures sheltered beneath a corrugated roof",
+    alt: "Garlanded sculpted figures sheltered beneath a roof at Maa Bhramari Devi Shakti Peeth Temple in Bodaganj, Jalpaiguri",
     caption: "Garlanded figures on the temple grounds (2017)",
     category: "gallery",
     copyright: "SayandeepDutta",
@@ -169,7 +169,7 @@ export const assets = {
   },
   vermilionShrine: {
     src: "/images/gallery/darshan/vermilion-shrine.webp",
-    alt: "Vermilion-covered form on a red shrine platform beside offering vessels",
+    alt: "Vermilion-covered shrine inside Trishota Bhramari Devi Shakti Peeth in Bodaganj, Jalpaiguri beside offering vessels",
     caption: "Vermilion-covered shrine at Bodaganj",
     category: "gallery",
     copyright: "Bhaskar Basak",
@@ -183,7 +183,7 @@ export const assets = {
   },
   bodaganjBanyanArchive: {
     src: "/images/gallery/temple/banyan-and-shrine-archive.webp",
-    alt: "Two joined tree trunks arch above a red shrine roof and a flagpole",
+    alt: "Archival view of joined trees arching above the Trishota Bhramari Devi shrine roof and flagpole at Bodaganj, Jalpaiguri",
     caption: "Archival view of the joined trees and shrine at Bodaganj",
     category: "gallery",
     copyright: "DEVAPRIYA7",
@@ -198,7 +198,7 @@ export const assets = {
   },
   jalpeshTempleEntrance: {
     src: "/images/gallery/nearby/jalpesh-temple-entrance.webp",
-    alt: "White domed gateway flanked by two elephant sculptures",
+    alt: "Jalpesh Shiva Temple white domed entrance gateway flanked by elephant sculptures in Maynaguri, Jalpaiguri",
     caption: "Jalpesh Shiva Temple entrance, Maynaguri",
     category: "gallery",
     copyright: "Tirtha.aec09",
@@ -213,7 +213,7 @@ export const assets = {
   },
   gajoldobaTeesta: {
     src: "/images/gallery/nearby/teesta-river-at-gajoldoba.webp",
-    alt: "Teesta River below the blue and white Gajoldoba Barrage",
+    alt: "Teesta River flowing below Gajoldoba Barrage near Maa Bhramari Devi Temple in Jalpaiguri",
     caption: "Teesta River and barrage at Gajoldoba",
     category: "gallery",
     copyright: "Pinakpani",
@@ -228,7 +228,7 @@ export const assets = {
   },
   gajoldobaBarrageApproach: {
     src: "/images/gallery/nearby/gajoldoba-barrage-approach.webp",
-    alt: "Road approach to the steelwork of the Gajoldoba Barrage",
+    alt: "Road approach to Gajoldoba Barrage on the Teesta River near Bodaganj, Jalpaiguri",
     caption: "Road approach to Gajoldoba Barrage",
     category: "gallery",
     copyright: "Pinakpani",

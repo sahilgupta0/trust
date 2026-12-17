@@ -1,10 +1,6 @@
 import type { Metadata } from "next";
-import { routes } from "@/config/navigation";
-import { mediaPages } from "@/content/media";
+import { metadataForRoute } from "@/config/seo";
 
 export { EventsPage as default } from "@/components/editorial/media-listings";
 
-export const metadata: Metadata = {
-  title: routes.events.label,
-  description: mediaPages.events.summary,
-};
+export const metadata: Metadata = metadataForRoute("events");

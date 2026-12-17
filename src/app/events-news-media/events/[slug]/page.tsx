@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 import { EventDetail } from "@/components/editorial/details";
-import { events, publicEditorialRecords } from "@/content/media";
+import { approvedImage, assets, publicAssetPath } from "@/config/assets";
+import { createPageMetadata, siteKeywords } from "@/config/seo";
+import { site } from "@/config/site";
+import { eventHref, events, publicEditorialRecords } from "@/content/media";
 import { templeDate } from "@/content/publication";
 
 export const dynamicParams = false;
@@ -31,7 +34,22 @@ const loadEvent = cache((slug: string) => {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { item } = loadEvent((await params).slug);
-  return { title: item.title, description: item.summary };
+  const eventImage = item.image && approvedImage(assets[item.image]);
+  return createPageMetadata({
+    title: item.title,
+    description: item.summary,
+    path: eventHref(item.slug),
+    keywords: [...siteKeywords, item.title, "Temple Festival", "Observance"],
+    ogType: "article",
+    image: eventImage
+      ? {
+          url: `${site.url}${publicAssetPath(eventImage.src)}`,
+          width: eventImage.width,
+          height: eventImage.height,
+          alt: eventImage.alt,
+        }
+      : undefined,
+  });
 }
 
 export default async function Page({ params }: Props) {

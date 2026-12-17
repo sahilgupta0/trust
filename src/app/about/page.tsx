@@ -6,15 +6,13 @@ import { SectionHeading } from "@/components/layout/page-layout";
 import { TextLink } from "@/components/ui/links";
 import { DecorativeDivider } from "@/components/ui/ornament";
 import { routes } from "@/config/navigation";
+import { metadataForRoute } from "@/config/seo";
 import { site } from "@/config/site";
 import { historySummary } from "@/content/history";
 import { institution } from "@/content/institution";
 import styles from "@/components/institution/institution.module.css";
 
-export const metadata: Metadata = {
-  title: routes.about.label,
-  description: institution.summary,
-};
+export const metadata: Metadata = metadataForRoute("about");
 
 export default function AboutPage() {
   return (

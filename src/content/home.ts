@@ -14,7 +14,7 @@ export const homeContent = {
   donationHeading: "Contribute to the Service of Maa Bhramari Devi",
   donationSummary:
     "Voluntary contributions may support Trust-approved religious activities, pilgrim facilities and other initiatives. Contact the Trust for current donation purposes.",
-  galleryLink: "View Gallery",
+  galleryLink: "View Temple Photo Gallery",
 } as const;
 
 const heroSlides: readonly {

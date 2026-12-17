@@ -3,14 +3,11 @@ import { InstitutionalPage } from "@/components/institution/institutional-page";
 import { SectionHeading } from "@/components/layout/page-layout";
 import { TempleImage } from "@/components/media/temple-image";
 import { approvedImage, assets } from "@/config/assets";
-import { routes } from "@/config/navigation";
+import { metadataForRoute } from "@/config/seo";
 import { getTrustees, institution } from "@/content/institution";
 import styles from "@/components/institution/institution.module.css";
 
-export const metadata: Metadata = {
-  title: routes.trustees.label,
-  description: institution.trustees.summary,
-};
+export const metadata: Metadata = metadataForRoute("trustees");
 
 export default function TrusteesPage() {
   const trustees = getTrustees();

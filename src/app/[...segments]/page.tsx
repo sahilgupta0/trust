@@ -9,7 +9,7 @@ import {
 import { publicServiceViews } from "@/components/services/views";
 import { TextLink } from "@/components/ui/links";
 import { primaryNavigation, routes } from "@/config/navigation";
-import { site } from "@/config/site";
+import { metadataForRoute } from "@/config/seo";
 import { findPage, pageEntries } from "@/content/pages";
 import styles from "./section-page.module.css";
 
@@ -29,13 +29,7 @@ export async function generateMetadata({
   const { segments } = await params;
   const page = findPage(segments);
   if (!page) notFound();
-  return {
-    title: page.content.title ?? page.label,
-    description:
-      page.content.summary ??
-      page.content.notice ??
-      `${page.label} for ${site.name} in ${site.locality}.`,
-  };
+  return metadataForRoute(page.key);
 }
 
 export default async function SectionPage({ params }: SectionPageProps) {
@@ -61,6 +55,7 @@ export default async function SectionPage({ params }: SectionPageProps) {
           parent && !parent.disclosureOnly ? [parent.route] : undefined
         }
         current={content.title ?? label}
+        currentHref={href}
         summary={content.summary}
         compact={compact}
       />

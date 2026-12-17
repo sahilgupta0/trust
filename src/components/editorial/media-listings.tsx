@@ -43,6 +43,7 @@ export function EventsPage() {
   return (
     <EditorialFrame
       title={routes.events.label}
+      currentHref={routes.events.href}
       summary={mediaPages.events.summary}
       ancestors={["media"]}
     >
@@ -86,6 +87,7 @@ export function MediaHome() {
   return (
     <EditorialFrame
       title={routes.media.label}
+      currentHref={routes.media.href}
       summary={mediaPages.media.summary}
     >
       <div className={styles.columns}>

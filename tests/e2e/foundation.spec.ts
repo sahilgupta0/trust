@@ -216,8 +216,11 @@ for (const width of [320, 390, 768, 1024, 1200, 1440]) {
     });
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(
       site.displayName,
+    );
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(
+      site.name,
     );
 
     const primary = page.getByRole("navigation", {

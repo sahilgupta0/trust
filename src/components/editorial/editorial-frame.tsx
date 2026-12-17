@@ -9,6 +9,7 @@ import styles from "./editorial.module.css";
 
 type EditorialFrameProps = {
   title: string;
+  currentHref?: string;
   summary: string;
   ancestors?: readonly RouteKey[];
   reading?: boolean;
@@ -17,6 +18,7 @@ type EditorialFrameProps = {
 
 export function EditorialFrame({
   title,
+  currentHref,
   summary,
   ancestors,
   reading = false,
@@ -24,7 +26,12 @@ export function EditorialFrame({
 }: EditorialFrameProps) {
   return (
     <>
-      <PageBanner current={title} summary={summary} ancestors={ancestors} />
+      <PageBanner
+        current={title}
+        currentHref={currentHref}
+        summary={summary}
+        ancestors={ancestors}
+      />
       <Section>
         <PageContainer className={reading ? styles.reading : styles.content}>
           {children}

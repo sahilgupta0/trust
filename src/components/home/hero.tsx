@@ -19,7 +19,8 @@ function WelcomeHeading() {
         {site.greeting}
       </p>
       <h1 id="welcome-heading" className={styles.title}>
-        {site.displayName}
+        <span className={styles.displayTitle}>{site.displayName}</span>{" "}
+        <span className={styles.trustSubtitle}>{site.name}</span>
       </h1>
       <div className={styles.heroDivider}>
         <DecorativeDivider />

@@ -4,7 +4,7 @@ import { ServiceSection } from "@/components/services/service-layout";
 import { approvedImage, assets } from "@/config/assets";
 import type { RouteKey } from "@/config/navigation";
 import { site } from "@/config/site";
-import { type TempleEvent } from "@/content/media";
+import { eventHref, type TempleEvent } from "@/content/media";
 import { eventStatus, eventStatuses } from "@/content/media-index";
 import { templeClock } from "@/content/publication";
 import { EditorialFrame } from "./editorial-frame";
@@ -16,11 +16,13 @@ type EditorialItem = Pick<TempleEvent, "title" | "summary" | "image" | "body">;
 
 function ArticleDetail({
   item,
+  currentHref,
   ancestors,
   meta,
   children,
 }: {
   item: EditorialItem;
+  currentHref?: string;
   ancestors: readonly RouteKey[];
   meta?: ReactNode;
   children?: ReactNode;
@@ -29,6 +31,7 @@ function ArticleDetail({
   return (
     <EditorialFrame
       title={item.title}
+      currentHref={currentHref}
       summary={item.summary}
       ancestors={ancestors}
       reading
@@ -61,6 +64,7 @@ export function EventDetail({ item, now }: { item: TempleEvent; now: Date }) {
   return (
     <ArticleDetail
       item={item}
+      currentHref={eventHref(item.slug)}
       ancestors={["media", "events"]}
       meta={
         <>

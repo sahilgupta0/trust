@@ -3,7 +3,7 @@ import { InstitutionalPage } from "@/components/institution/institutional-page";
 import { SectionHeading } from "@/components/layout/page-layout";
 import { TempleImage } from "@/components/media/temple-image";
 import { approvedImage, assets } from "@/config/assets";
-import { routes } from "@/config/navigation";
+import { metadataForRoute } from "@/config/seo";
 import {
   historyReferences,
   historySections,
@@ -11,10 +11,7 @@ import {
 } from "@/content/history";
 import styles from "@/components/institution/institution.module.css";
 
-export const metadata: Metadata = {
-  title: routes.history.label,
-  description: historySummary,
-};
+export const metadata: Metadata = metadataForRoute("history");
 
 export default function HistoryPage() {
   const photograph = approvedImage(assets.historicalTemple);

@@ -12,6 +12,7 @@ export function GalleryPage() {
   return (
     <EditorialFrame
       title={routes.gallery.label}
+      currentHref={routes.gallery.href}
       summary={mediaPages.gallery.summary}
     >
       {images.length ? (

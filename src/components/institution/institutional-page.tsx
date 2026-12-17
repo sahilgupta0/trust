@@ -32,7 +32,12 @@ export function InstitutionalPage({
     : [];
   return (
     <>
-      <PageBanner current={label} ancestors={ancestors} summary={summary} />
+      <PageBanner
+        current={label}
+        currentHref={href}
+        ancestors={ancestors}
+        summary={summary}
+      />
       <Section>
         <PageContainer className={styles.body}>
           {children}

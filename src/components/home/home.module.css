@@ -12,11 +12,28 @@
 }
 
 .title {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
   margin: var(--space-2) auto var(--space-5);
   color: var(--on-dark);
+}
+
+.displayTitle {
   font-size: var(--text-display);
   line-height: var(--line-display);
   max-inline-size: 13.25ch;
+}
+
+.trustSubtitle {
+  font-family: var(--font-body);
+  font-size: clamp(0.95rem, 0.85rem + 0.45vw, 1.2rem);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.35;
+  color: var(--ornament-on-dark);
+  max-inline-size: 42ch;
 }
 
 .heroDivider {

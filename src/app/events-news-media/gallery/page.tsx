@@ -1,10 +1,6 @@
 import type { Metadata } from "next";
-import { routes } from "@/config/navigation";
-import { mediaPages } from "@/content/media";
+import { metadataForRoute } from "@/config/seo";
 
 export { GalleryPage as default } from "@/components/editorial/gallery";
 
-export const metadata: Metadata = {
-  title: routes.gallery.label,
-  description: mediaPages.gallery.summary,
-};
+export const metadata: Metadata = metadataForRoute("gallery");
