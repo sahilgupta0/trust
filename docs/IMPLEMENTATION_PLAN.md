@@ -208,6 +208,6 @@ The map and driving directions use the public Bodaganj temple listing in Google 
 
 ### GitHub Pages image paths
 
-**Status.** Complete. Public image URLs, gallery links and the site icon use the repository base path supplied by the Pages workflow, so images resolve from `/trust/images/` rather than the domain root.
+**Status.** Complete. Public image URLs, gallery links and the site icon resolve from the custom-domain root. The Pages workflow no longer supplies a repository base path or injects Next.js generator settings.
 
-**Verification.** The exported gallery HTML contains 22 base-path-prefixed image URLs and no root-relative image URLs. The deployed image URL returns HTTP 200; the incorrect domain-root URL returns 404. Lint, strict TypeScript, 13 unit tests, the production build and 31 browser tests passed.
+**Verification.** The exported gallery HTML contains root-relative image URLs. The deployed image URL returns HTTP 200. Lint, strict TypeScript, 13 unit tests, the production build and 31 browser tests passed.

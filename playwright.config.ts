@@ -15,7 +15,7 @@ export default defineConfig({
     trace: "retain-on-failure",
   },
   webServer: {
-    command: `npm run start -- --hostname ${hostname} --port ${port}`,
+    command: `npm run dev -- --hostname ${hostname} --port ${port}`,
     url: baseURL,
     reuseExistingServer: false,
   },
